@@ -20,6 +20,11 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      # Runs first, on the pristine checkout: regenerates everything and fails
+      # if any committed generated artifact (including new files) is stale.
+      - name: Verify generated artifacts are up to date
+        run: make verify-generated
+
       - name: go vet
         run: go vet ./...
 
@@ -31,17 +36,6 @@ jobs:
 
       - name: Check unified-go-client hand-written symbol coverage
         run: make check-client-coverage
-
-      # `make test` already ran `make generate`; untracked files count too, so
-      # new docs pages or command packages that were never committed fail here.
-      - name: Verify generated artifacts are up to date
-        run: |
-          make completions docs
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "::error::Generated artifacts are out of date; run 'make generate completions docs' and commit every resulting change (including new files)."
-            git status --short
-            exit 1
-          fi
 
       - name: go vet (integration build tag)
         run: go vet -tags=integration ./...
