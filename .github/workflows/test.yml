@@ -32,12 +32,14 @@ jobs:
       - name: Check unified-go-client hand-written symbol coverage
         run: make check-client-coverage
 
-      - name: Verify generated completions/docs are up to date
+      # `make test` already ran `make generate`; untracked files count too, so
+      # new docs pages or command packages that were never committed fail here.
+      - name: Verify generated artifacts are up to date
         run: |
           make completions docs
-          if ! git diff --quiet -- completions docs; then
-            echo "::error::completions/ or docs/ are out of date; run 'make completions docs' and commit the result."
-            git diff --stat -- completions docs
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated artifacts are out of date; run 'make generate completions docs' and commit every resulting change (including new files)."
+            git status --short
             exit 1
           fi
 

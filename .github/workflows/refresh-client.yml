@@ -79,7 +79,7 @@ jobs:
               echo "> \`make check-client-coverage\` found hand-written unified-go-client symbols with no triaged CLI-coverage decision. Add a curated command + allowlist entry, or an \`excluded\` allowlist entry with a reason, in \`internal/coverage/unified_client_allowlist.json\` before merging. Run \`make check-client-coverage\` locally for details."
               echo ""
             fi
-            if git diff --quiet; then
+            if [ -z "$(git status --porcelain)" ]; then
               echo "_No changes detected upstream._"
             else
               echo "### Changed files"
@@ -87,6 +87,15 @@ jobs:
               echo '```'
               git diff --stat
               echo '```'
+              added=$(git ls-files --others --exclude-standard)
+              if [ -n "$added" ]; then
+                echo ""
+                echo "### New files"
+                echo ""
+                echo '```'
+                echo "$added"
+                echo '```'
+              fi
             fi
           } > /tmp/pr-body.md
 
@@ -99,10 +108,6 @@ jobs:
           delete-branch: false
           title: "chore: automated unified-go-client refresh"
           body-path: /tmp/pr-body.md
-          add-paths: |
-            go.mod
-            go.sum
-            unified-openapi
-            internal/commands
-            completions
-            docs
+          # No add-paths: commit every non-ignored file the refresh changed
+          # (commands, internal/catalog/*_gen.json, docs, completions, ...),
+          # so new generated artifacts never need to be listed here.
