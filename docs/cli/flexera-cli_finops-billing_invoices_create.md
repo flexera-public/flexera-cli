@@ -37,23 +37,23 @@ Validated illustrative body, when available (review before use):
 
 ```
       --body string                            raw JSON body (inline | @file | @-); overrides body field flags
-      --cost-metric string                     costMetric (body); Cost metric to use for export. Required only when neither invoiceTemplateId nor template is supplied.; enum: ["billedCost","effectiveCost","modifiedBilledCost","modifiedEffectiveCost"]; illustrative example: "billedCost"
-      --dimensions strings                     dimensions (body); Dimensions to include in export.; maxItems: 10; CLI: comma-separated values or repeated flag; illustrative example: ["Ratione aut et quasi harum sunt.","Dignissimos fugit tempore.","Mollitia voluptas ut eveniet nam repudiandae maxime."]
-      --display-logo-within-pdf[=true|false]   displayLogoWithinPdf (body); Whether to show logo in PDF export. Required only when neither invoiceTemplateId nor template is supplied.; illustrative example: true
+      --cost-metric string                     costMetric (body); Cost metric to use for export. Required only when neither invoiceTemplateId nor template is supplied.; enum: ["billedCost","effectiveCost","modifiedBilledCost","modifiedEffectiveCost"]; illustrative example: "effectiveCost"
+      --dimensions strings                     dimensions (body); Dimensions to include in export.; maxItems: 10; CLI: comma-separated values or repeated flag; illustrative example: ["Dolores perferendis et.","Beatae iusto.","Eaque ab quia perspiciatis."]
+      --display-logo-within-pdf[=true|false]   displayLogoWithinPdf (body); Whether to show logo in PDF export. Required only when neither invoiceTemplateId nor template is supplied.; illustrative example: false
       --dry-run[=true|false]                   print the planned operation as JSON and exit without calling the API
-      --due-date string                        dueDate (body); Invoice due date.; format: date; illustrative example: "1979-10-29"
-      --end-date string                        endDate (body); required by API; Invoice range end date.; format: date; illustrative example: "2007-09-28"
-      --export-layout string                   exportLayout (body); PDF layout format. Exact lowercase flatten or nested; omitted PDF exports default to flatten. Must be omitted for CSV exports.; enum: ["flatten","nested"]; illustrative example: "nested"
+      --due-date string                        dueDate (body); Invoice due date.; format: date; illustrative example: "1971-04-09"
+      --end-date string                        endDate (body); required by API; Invoice range end date.; format: date; illustrative example: "2006-12-03"
+      --export-layout string                   exportLayout (body); PDF layout format. Exact lowercase flatten or nested; omitted PDF exports default to flatten. Must be omitted for CSV exports.; enum: ["flatten","nested"]; illustrative example: "flatten"
       --export-type string                     exportType (body); Export type. Required only when neither invoiceTemplateId nor template is supplied.; enum: ["pdf","csv"]; illustrative example: "pdf"
-      --free-text string                       freeText (body); Optional free text.; illustrative example: "Cumque dignissimos voluptates quas eos repudiandae."
+      --free-text string                       freeText (body); Optional free text.; illustrative example: "Cum vero dolorem."
   -h, --help[=true|false]                      help for create
   -i, --interactive[=true|false]               edit inputs in a terminal form, review a plan and approve with typed yes
-      --invoice-template-id string             invoiceTemplateId (body); Optional saved invoice template to source default field values from. Cannot be combined with template. Opaque ID; resolved server-side and snapshotted into the invoice.; illustrative example: "Sint voluptatum eius."
+      --invoice-template-id string             invoiceTemplateId (body); Optional saved invoice template to source default field values from. Cannot be combined with template. Opaque ID; resolved server-side and snapshotted into the invoice.; illustrative example: "Sed aliquam impedit non atque."
       --is-create-template[=true|false]        isCreateTemplate (body); Whether to create and use a reusable invoice template from template properties.; API default: false; illustrative example: false
-      --issue-date string                      issueDate (body); Invoice issue date.; format: date; illustrative example: "1972-11-04"
-      --logo string                            logo (body); Optional logo payload.; illustrative example: "Eveniet rerum."
+      --issue-date string                      issueDate (body); Invoice issue date.; format: date; illustrative example: "1986-01-18"
+      --logo string                            logo (body); Optional logo payload.; illustrative example: "Est fugiat voluptatem et soluta veniam fugiat."
       --period-type string                     periodType (body); Configured period type. Required only when neither invoiceTemplateId nor template is supplied.; enum: ["chargePeriod","billPeriod","billingPeriod"]; illustrative example: "billingPeriod"
-      --start-date string                      startDate (body); required by API; Invoice range start date.; format: date; illustrative example: "1982-08-23"
+      --start-date string                      startDate (body); required by API; Invoice range start date.; format: date; illustrative example: "2003-05-28"
       --yes[=true|false]                       confirm the operation (required for destructive ops)
 ```
 

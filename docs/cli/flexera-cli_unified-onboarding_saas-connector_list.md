@@ -22,7 +22,7 @@ Illustrative only: replace uppercase tokens; provide your own request.json for b
 ### Options
 
 ```
-      --filter string         filter (query); Advanced filter expression for AICM connectors. | Field | Operators | Description | |------------------|-----------|-------------| | connectorName | eq, co | Exact or contains match on connector name | | provider | in | n8n, anthropic, openAi, cursor, salesforceAgentforce, googleWorkspace, microsoftCopilot, githubCopilot | | status | in | enrollment status: ... (see cli schema)
+      --filter string         filter (query); Advanced filter expression for AICM connectors. | Field | Operators | Description | |------------------|-----------|-------------| | connectorName | eq, co | Exact or contains match on connector name | | provider | in | salesforceAgentforce, n8n, googleWorkspace, anthropic, openAi, cursor, microsoftCopilot, githubCopilot, figma | | status | in | enrollment s... (see cli schema)
   -h, --help[=true|false]     help for list
       --limit int             limit (query); Maximum number of results; API default: 1000
       --offset int            offset (query); Number of results to skip; API default: 0

@@ -6,7 +6,7 @@ Onboarding: Delete
 
 Onboarding: Delete
 
-Remove an existing cloud connector for AWS, Azure, GCP, or Snowflake.
+Remove an existing cloud connector for AWS, Azure, GCP, Snowflake, or Databricks.
 
 ```
 flexera-cli unified-onboarding onboarding delete [flags]
@@ -26,7 +26,7 @@ Illustrative only: replace uppercase tokens; provide your own request.json for b
       --connector-id string    connector_id (query); Connector ID; required by API
       --dry-run[=true|false]   print the planned operation as JSON and exit without calling the API
   -h, --help[=true|false]      help for delete
-      --provider string        provider (query); Provider (aws/azure/gcp/snowflake); required by API
+      --provider string        provider (query); Provider (aws/azure/gcp/snowflake/databricks); required by API
       --yes[=true|false]       confirm the operation (required for destructive ops)
 ```
 

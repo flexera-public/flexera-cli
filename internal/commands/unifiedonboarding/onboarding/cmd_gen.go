@@ -29,10 +29,13 @@ func NewCmd() *cobra.Command {
 		Short: "Onboarding operations (generated from the unified OpenAPI spec)",
 	}
 	clipkg.AddCommandAt(c, []string{"snowflake"}, newOnboardingSnowflakeCollectCmd())
+	clipkg.AddCommandAt(c, nil, newOnboardingDatabricksValidateCmd())
+	clipkg.AddCommandAt(c, []string{"databricks"}, newOnboardingDatabricksCreateCmd())
 	clipkg.AddCommandAt(c, []string{"gcp"}, newOnboardingGcpCreateCmd())
 	clipkg.AddCommandAt(c, []string{"snowflake"}, newOnboardingSnowflakeCreateCmd())
 	clipkg.AddCommandAt(c, nil, newOnboardingSnowflakeValidateCmd())
 	clipkg.AddCommandAt(c, nil, newOnboardingDeleteCmd())
+	clipkg.AddCommandAt(c, []string{"databricks"}, newOnboardingDatabricksReplaceCmd())
 	clipkg.AddCommandAt(c, []string{"gcp"}, newOnboardingGcpReplaceCmd())
 	clipkg.AddCommandAt(c, []string{"snowflake"}, newOnboardingSnowflakeReplaceCmd())
 	return c
@@ -102,6 +105,282 @@ func newOnboardingSnowflakeCollectCmd() *cobra.Command {
 	c.Flags().StringVar(&connectorID, "connector-id", "", "connector_id (path, required)")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
 	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	return c
+}
+
+// newOnboardingDatabricksValidateCmd — POST /uobs/v1/orgs/{org_id}/cloud/databricks/validate (operationId: Uobs_validate_databricks_uobs_v1_orgs_org_id_cloud_databricks_validate_post)
+func newOnboardingDatabricksValidateCmd() *cobra.Command {
+	var (
+		bodyRaw         string
+		fAccountID      string
+		fClientID       string
+		fClientSecret   string
+		fSqlWarehouseID string
+		fWorkspaceURL   string
+		dryRun          bool
+		yes             bool
+		interactive     bool
+	)
+	c := &cobra.Command{
+		Use:         "databricks-validate",
+		Short:       "Databricks Onboarding: Validate connection",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding databricks-validate --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding databricks-validate --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding databricks-validate --example > request.json",
+		Annotations: map[string]string{"flexera.operationId": "Uobs_validate_databricks_uobs_v1_orgs_org_id_cloud_databricks_validate_post", "flexera.output": "structured", "flexera.validation": "body"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if interactive {
+				if err := clipkg.GuardInteractive(cmd, bodyRaw); err != nil {
+					return err
+				}
+				if err := clipkg.GatherInteractiveParams(cmd, "Uobs_validate_databricks_uobs_v1_orgs_org_id_cloud_databricks_validate_post"); err != nil {
+					return err
+				}
+			}
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Uobs_validate_databricks_uobs_v1_orgs_org_id_cloud_databricks_validate_post")
+			if err != nil {
+				return err
+			}
+			fields := map[string]any{}
+			if cmd.Flags().Changed("account-id") {
+				fields["AccountId"] = fAccountID
+			}
+			if cmd.Flags().Changed("body-client-id") {
+				fields["ClientId"] = fClientID
+			}
+			if cmd.Flags().Changed("body-client-secret") {
+				fields["ClientSecret"] = fClientSecret
+			}
+			if cmd.Flags().Changed("sql-warehouse-id") {
+				fields["SqlWarehouseId"] = fSqlWarehouseID
+			}
+			if cmd.Flags().Changed("workspace-url") {
+				fields["WorkspaceUrl"] = fWorkspaceURL
+			}
+			var typed any
+			if len(fields) > 0 {
+				typed = fields
+			}
+			raw, err := clipkg.ResolveBody(bodyRaw, typed, cmd.InOrStdin())
+			if err != nil {
+				return err
+			}
+			if len(raw) == 0 {
+				if !interactive {
+					return clipkg.Exit(2, fmt.Errorf("a request body is required: pass --body (inline JSON, @file, or @-) or the body field flags"))
+				}
+			}
+			if interactive {
+				raw, err = clipkg.GatherInteractiveBody(cmd, "Uobs_validate_databricks_uobs_v1_orgs_org_id_cloud_databricks_validate_post", raw)
+				if err != nil {
+					return err
+				}
+			}
+			var body flexera.UobsValidateDatabricksUobsV1OrgsOrgIdCloudDatabricksValidatePostJSONRequestBody
+			noValidate, err := cmd.Flags().GetBool(clipkg.FlagNoValidate)
+			if err != nil {
+				return clipkg.Exit(2, err)
+			}
+			effectiveBody, validation, requestSchema, err := clipkg.PrepareRequestBody("Uobs_validate_databricks_uobs_v1_orgs_org_id_cloud_databricks_validate_post", raw, &body, noValidate)
+			if err != nil {
+				return err
+			}
+			planParams := effectiveParams
+			writePlan := clipkg.Plan{Command: cmd.CommandPath(), Method: "POST", Path: "/uobs/v1/orgs/{org_id}/cloud/databricks/validate", Params: planParams, Destructive: false}
+			writePlan.OrgID = deps.Config.OrgID
+			planParams["org-id"] = deps.Config.OrgID
+			writePlan.Body, writePlan.Validation, writePlan.RequestSchema = effectiveBody, validation, requestSchema
+			var writeDone bool
+			var werr error
+			if interactive {
+				writeDone, werr = clipkg.ConfirmInteractive(cmd, dryRun, yes, writePlan, deps.Printer)
+			} else {
+				writeDone, werr = clipkg.ConfirmPlan(dryRun, yes, deps.Stdout, writePlan, deps.Printer)
+			}
+			if werr != nil {
+				return werr
+			} else if writeDone {
+				return nil
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.UobsValidateDatabricksUobsV1OrgsOrgIdCloudDatabricksValidatePostWithResponse(cmd.Context(), fmt.Sprint(deps.Config.OrgID), body)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&fAccountID, "account-id", "", "AccountId (body)")
+	c.Flags().StringVar(&fClientID, "body-client-id", "", "ClientId (body)")
+	c.Flags().StringVar(&fClientSecret, "body-client-secret", "", "ClientSecret (body)")
+	c.Flags().StringVar(&fSqlWarehouseID, "sql-warehouse-id", "", "SqlWarehouseId (body)")
+	c.Flags().StringVar(&fWorkspaceURL, "workspace-url", "", "WorkspaceUrl (body)")
+	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
+	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
+	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	c.Flags().BoolVarP(&interactive, "interactive", "i", false, "edit inputs in a terminal form, review a plan and approve with typed yes")
+	return c
+}
+
+// newOnboardingDatabricksCreateCmd — POST /uobs/v1/orgs/{org_id}/cloud/onboarding/databricks (operationId: Uobs_trigger_onboarding_post_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_post)
+func newOnboardingDatabricksCreateCmd() *cobra.Command {
+	var (
+		bodyRaw              string
+		fAccountID           string
+		fClientID            string
+		fClientSecret        string
+		fConnectorName       string
+		fIncludeCostAndUsage string
+		fSqlWarehouseID      string
+		fWorkspaceURL        string
+		dryRun               bool
+		yes                  bool
+		interactive          bool
+	)
+	c := &cobra.Command{
+		Use:         "create",
+		Short:       "Onboarding Databricks: Create",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding databricks create --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding databricks create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding databricks create --example > request.json",
+		Annotations: map[string]string{"flexera.operationId": "Uobs_trigger_onboarding_post_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_post", "flexera.output": "structured", "flexera.validation": "body"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if interactive {
+				if err := clipkg.GuardInteractive(cmd, bodyRaw); err != nil {
+					return err
+				}
+				if err := clipkg.GatherInteractiveParams(cmd, "Uobs_trigger_onboarding_post_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_post"); err != nil {
+					return err
+				}
+			}
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Uobs_trigger_onboarding_post_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_post")
+			if err != nil {
+				return err
+			}
+			fields := map[string]any{}
+			if cmd.Flags().Changed("account-id") {
+				fields["AccountId"] = fAccountID
+			}
+			if cmd.Flags().Changed("body-client-id") {
+				fields["ClientId"] = fClientID
+			}
+			if cmd.Flags().Changed("body-client-secret") {
+				fields["ClientSecret"] = fClientSecret
+			}
+			if cmd.Flags().Changed("connector-name") {
+				fields["ConnectorName"] = fConnectorName
+			}
+			if cmd.Flags().Changed("include-cost-and-usage") {
+				fields["IncludeCostAndUsage"] = fIncludeCostAndUsage
+			}
+			if cmd.Flags().Changed("sql-warehouse-id") {
+				fields["SqlWarehouseId"] = fSqlWarehouseID
+			}
+			if cmd.Flags().Changed("workspace-url") {
+				fields["WorkspaceUrl"] = fWorkspaceURL
+			}
+			var typed any
+			if len(fields) > 0 {
+				typed = fields
+			}
+			raw, err := clipkg.ResolveBody(bodyRaw, typed, cmd.InOrStdin())
+			if err != nil {
+				return err
+			}
+			if len(raw) == 0 {
+				if !interactive {
+					return clipkg.Exit(2, fmt.Errorf("a request body is required: pass --body (inline JSON, @file, or @-) or the body field flags"))
+				}
+			}
+			if interactive {
+				raw, err = clipkg.GatherInteractiveBody(cmd, "Uobs_trigger_onboarding_post_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_post", raw)
+				if err != nil {
+					return err
+				}
+			}
+			var body flexera.UobsTriggerOnboardingPostDatabricksUobsV1OrgsOrgIdCloudOnboardingDatabricksPostJSONRequestBody
+			noValidate, err := cmd.Flags().GetBool(clipkg.FlagNoValidate)
+			if err != nil {
+				return clipkg.Exit(2, err)
+			}
+			effectiveBody, validation, requestSchema, err := clipkg.PrepareRequestBody("Uobs_trigger_onboarding_post_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_post", raw, &body, noValidate)
+			if err != nil {
+				return err
+			}
+			planParams := effectiveParams
+			writePlan := clipkg.Plan{Command: cmd.CommandPath(), Method: "POST", Path: "/uobs/v1/orgs/{org_id}/cloud/onboarding/databricks", Params: planParams, Destructive: false}
+			writePlan.OrgID = deps.Config.OrgID
+			planParams["org-id"] = deps.Config.OrgID
+			writePlan.Body, writePlan.Validation, writePlan.RequestSchema = effectiveBody, validation, requestSchema
+			var writeDone bool
+			var werr error
+			if interactive {
+				writeDone, werr = clipkg.ConfirmInteractive(cmd, dryRun, yes, writePlan, deps.Printer)
+			} else {
+				writeDone, werr = clipkg.ConfirmPlan(dryRun, yes, deps.Stdout, writePlan, deps.Printer)
+			}
+			if werr != nil {
+				return werr
+			} else if writeDone {
+				return nil
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.UobsTriggerOnboardingPostDatabricksUobsV1OrgsOrgIdCloudOnboardingDatabricksPostWithResponse(cmd.Context(), fmt.Sprint(deps.Config.OrgID), body)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 202:
+				if resp.JSON202 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON202)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&fAccountID, "account-id", "", "AccountId (body)")
+	c.Flags().StringVar(&fClientID, "body-client-id", "", "ClientId (body)")
+	c.Flags().StringVar(&fClientSecret, "body-client-secret", "", "ClientSecret (body)")
+	c.Flags().StringVar(&fConnectorName, "connector-name", "", "ConnectorName (body)")
+	c.Flags().StringVar(&fIncludeCostAndUsage, "include-cost-and-usage", "", "IncludeCostAndUsage (body)")
+	c.Flags().StringVar(&fSqlWarehouseID, "sql-warehouse-id", "", "SqlWarehouseId (body)")
+	c.Flags().StringVar(&fWorkspaceURL, "workspace-url", "", "WorkspaceUrl (body)")
+	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
+	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
+	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	c.Flags().BoolVarP(&interactive, "interactive", "i", false, "edit inputs in a terminal form, review a plan and approve with typed yes")
 	return c
 }
 
@@ -584,6 +863,149 @@ func newOnboardingDeleteCmd() *cobra.Command {
 	c.Flags().StringVar(&connectorID, "connector-id", "", "connector_id (query)")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
 	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	return c
+}
+
+// newOnboardingDatabricksReplaceCmd — PUT /uobs/v1/orgs/{org_id}/cloud/onboarding/databricks/{connector_id} (operationId: Uobs_trigger_onboarding_put_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_connector_id_put)
+func newOnboardingDatabricksReplaceCmd() *cobra.Command {
+	var (
+		connectorID          string
+		bodyRaw              string
+		fClientID            string
+		fClientSecret        string
+		fConnectorName       string
+		fIncludeCostAndUsage string
+		fSqlWarehouseID      string
+		fWorkspaceURL        string
+		dryRun               bool
+		yes                  bool
+		interactive          bool
+	)
+	c := &cobra.Command{
+		Use:         "replace",
+		Short:       "Onboarding Databricks: Update",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding databricks replace --org-id ORG_ID --connector-id CONNECTOR_ID --body @request.json\n  flexera-cli unified-onboarding onboarding databricks replace --org-id ORG_ID --connector-id CONNECTOR_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding databricks replace --example > request.json",
+		Annotations: map[string]string{"flexera.operationId": "Uobs_trigger_onboarding_put_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_connector_id_put", "flexera.output": "structured", "flexera.validation": "body"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if interactive {
+				if err := clipkg.GuardInteractive(cmd, bodyRaw); err != nil {
+					return err
+				}
+				if err := clipkg.GatherInteractiveParams(cmd, "Uobs_trigger_onboarding_put_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_connector_id_put"); err != nil {
+					return err
+				}
+			}
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Uobs_trigger_onboarding_put_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_connector_id_put")
+			if err != nil {
+				return err
+			}
+			if strings.TrimSpace(connectorID) == "" {
+				return fmt.Errorf("--connector-id is required")
+			}
+			fields := map[string]any{}
+			if cmd.Flags().Changed("body-client-id") {
+				fields["ClientId"] = fClientID
+			}
+			if cmd.Flags().Changed("body-client-secret") {
+				fields["ClientSecret"] = fClientSecret
+			}
+			if cmd.Flags().Changed("connector-name") {
+				fields["ConnectorName"] = fConnectorName
+			}
+			if cmd.Flags().Changed("include-cost-and-usage") {
+				fields["IncludeCostAndUsage"] = fIncludeCostAndUsage
+			}
+			if cmd.Flags().Changed("sql-warehouse-id") {
+				fields["SqlWarehouseId"] = fSqlWarehouseID
+			}
+			if cmd.Flags().Changed("workspace-url") {
+				fields["WorkspaceUrl"] = fWorkspaceURL
+			}
+			var typed any
+			if len(fields) > 0 {
+				typed = fields
+			}
+			raw, err := clipkg.ResolveBody(bodyRaw, typed, cmd.InOrStdin())
+			if err != nil {
+				return err
+			}
+			if len(raw) == 0 {
+				if !interactive {
+					return clipkg.Exit(2, fmt.Errorf("a request body is required: pass --body (inline JSON, @file, or @-) or the body field flags"))
+				}
+			}
+			if interactive {
+				raw, err = clipkg.GatherInteractiveBody(cmd, "Uobs_trigger_onboarding_put_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_connector_id_put", raw)
+				if err != nil {
+					return err
+				}
+			}
+			var body flexera.UobsTriggerOnboardingPutDatabricksUobsV1OrgsOrgIdCloudOnboardingDatabricksConnectorIdPutJSONRequestBody
+			noValidate, err := cmd.Flags().GetBool(clipkg.FlagNoValidate)
+			if err != nil {
+				return clipkg.Exit(2, err)
+			}
+			effectiveBody, validation, requestSchema, err := clipkg.PrepareRequestBody("Uobs_trigger_onboarding_put_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_connector_id_put", raw, &body, noValidate)
+			if err != nil {
+				return err
+			}
+			planParams := effectiveParams
+			writePlan := clipkg.Plan{Command: cmd.CommandPath(), Method: "PUT", Path: "/uobs/v1/orgs/{org_id}/cloud/onboarding/databricks/{connector_id}", Params: planParams, Destructive: false}
+			writePlan.OrgID = deps.Config.OrgID
+			planParams["org-id"] = deps.Config.OrgID
+			writePlan.Body, writePlan.Validation, writePlan.RequestSchema = effectiveBody, validation, requestSchema
+			var writeDone bool
+			var werr error
+			if interactive {
+				writeDone, werr = clipkg.ConfirmInteractive(cmd, dryRun, yes, writePlan, deps.Printer)
+			} else {
+				writeDone, werr = clipkg.ConfirmPlan(dryRun, yes, deps.Stdout, writePlan, deps.Printer)
+			}
+			if werr != nil {
+				return werr
+			} else if writeDone {
+				return nil
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.UobsTriggerOnboardingPutDatabricksUobsV1OrgsOrgIdCloudOnboardingDatabricksConnectorIdPutWithResponse(cmd.Context(), connectorID, fmt.Sprint(deps.Config.OrgID), body)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 202:
+				if resp.JSON202 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON202)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&connectorID, "connector-id", "", "connector_id (path, required)")
+	c.Flags().StringVar(&fClientID, "body-client-id", "", "ClientId (body)")
+	c.Flags().StringVar(&fClientSecret, "body-client-secret", "", "ClientSecret (body)")
+	c.Flags().StringVar(&fConnectorName, "connector-name", "", "ConnectorName (body)")
+	c.Flags().StringVar(&fIncludeCostAndUsage, "include-cost-and-usage", "", "IncludeCostAndUsage (body)")
+	c.Flags().StringVar(&fSqlWarehouseID, "sql-warehouse-id", "", "SqlWarehouseId (body)")
+	c.Flags().StringVar(&fWorkspaceURL, "workspace-url", "", "WorkspaceUrl (body)")
+	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
+	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
+	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	c.Flags().BoolVarP(&interactive, "interactive", "i", false, "edit inputs in a terminal form, review a plan and approve with typed yes")
 	return c
 }
 

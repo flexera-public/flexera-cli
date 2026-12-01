@@ -33,7 +33,7 @@ Validated illustrative body, when available (review before use):
   -h, --help[=true|false]          help for create
   -i, --interactive[=true|false]   edit inputs in a terminal form, review a plan and approve with typed yes
       --name string                name (body); required by API; Human-readable name for the subscription; maxLength: 255; illustrative example: "Weekly Cloud Cost"
-      --visibility string          visibility (body); Visibility scope.; enum: ["private","shared"]; API default: "private"; illustrative example: "private"
+      --visibility string          visibility (body); Visibility scope.; enum: ["private","shared"]; API default: "private"; illustrative example: "shared"
       --yes[=true|false]           confirm the operation (required for destructive ops)
 ```
 

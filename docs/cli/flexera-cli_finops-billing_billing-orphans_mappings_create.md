@@ -6,22 +6,27 @@ Create Azure cost assignments
 
 Create Azure cost assignments
 
-Atomically create one assignment per selected charge description at the requested frequency.
+Atomically create one assignment per selected charge description, frequency, and optional product order.
 Each charges entry contains an exact FOCUS ChargeDescription returned by
-discovery, not a line-item type. Product-order and other display dimensions do not
-narrow the selection.
+discovery, not a line-item type. A non-null productOrderId narrows the selection to
+the same source order; null or omitted matches any source order. Other display
+dimensions do not narrow the selection.
 Each entry includes the discovery-time billing amount,
 currency, billing profile, product order, and customer metadata. Validate submitted
-metadata against current eligible rows and persist it directly on the mapping. These
-values are display metadata, not matching criteria or amounts applied by the pipeline.
+metadata against current eligible rows and persist it directly on the mapping. Apart
+from productOrderId, these values are display metadata, not matching criteria or
+amounts applied by the pipeline. productOrderId is also returned for display.
 Each charges entry may supply chargeFrequency. Omitted or null frequency remains
 omitted in stored mappings and pipeline snapshots; the pipeline matches without
 that key. Every request requires billMonth to validate current inventory.
 One-time and unspecified-frequency mappings store that month; recurring mappings
 never store it and remain month-independent.
-Duplicate description/frequency pairs are invalid.
-An existing mapping for any selected scoped description and
-frequency returns 409 with no partial creation. Destination subscription parentage
+Duplicate scoped description/frequency/productOrderId selections are invalid.
+Distinct product orders can have separate mappings for the same scoped description
+and frequency. If a wildcard-order mapping and an order-specific mapping both match
+the same row, normalization leaves the ambiguous row unchanged. An existing mapping
+for any selected identical scoped selector
+returns 409 with no partial creation. Destination subscription parentage
 is the caller's responsibility and is not validated by this API.
 No native subscription or charge ID is accepted from the client.
 The returned count means configuration saved, not normalization completed.

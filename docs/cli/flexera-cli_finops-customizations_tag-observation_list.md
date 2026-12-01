@@ -24,7 +24,7 @@ Illustrative only: replace uppercase tokens; provide your own request.json for b
 ```
       --filter string              filter (query); Optional filter for Tag Observations. The following filters are supported: | Filter | Allowed Operators | Example | | --- | --- | --- | | provider | eq ne in | provider in ['aws', 'azure'] | | sourceType | eq ne in | sourceType eq 'awsCostAllocationTag' | | qualifiedKey | co eq ne in | qualifiedKey co 'user:Customer' | | key | co eq ne in | key co 'Customer'... (see cli schema); maxLength: 8192; illustrative example: "provider in ['aws', 'azure'] and (qualifiedKey co 'customer' or key co 'customer' or normalizedKey co 'customer')"
   -h, --help[=true|false]          help for list
-      --limit int                  limit (query); Page size (default 50, max 200).; minimum: 1; maximum: 200; API default: 50; illustrative example: 76
+      --limit int                  limit (query); Page size (default 50, max 200).; minimum: 1; maximum: 200; API default: 50; illustrative example: 14
       --no-paginate[=true|false]   return only the first page (do not follow nextPage)
       --skip-token string          resume pagination from this token; An opaque token to be provided when requesting a subsequent page after receiving a partial response. Partial responses will include a "nextPage" attribute in their response body, which contains the URL of the next page including the appropriate skipToken.
 ```

@@ -29,6 +29,7 @@ func NewCmd() *cobra.Command {
 		Short: "Billing Audit operations (generated from the unified OpenAPI spec)",
 	}
 	clipkg.AddCommandAt(c, nil, newBillingAuditCreateCmd())
+	clipkg.AddCommandAt(c, nil, newBillingAuditCustomerRuleImpactCmd())
 	return c
 }
 
@@ -152,5 +153,59 @@ func newBillingAuditCreateCmd() *cobra.Command {
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
 	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
 	c.Flags().BoolVarP(&interactive, "interactive", "i", false, "edit inputs in a terminal form, review a plan and approve with typed yes")
+	return c
+}
+
+// newBillingAuditCustomerRuleImpactCmd — GET /finops-billing/v1/orgs/{orgId}/audit/customer-rule-impact (operationId: FinopsBilling_Billing_Audit_showCustomerImpactByRule)
+func newBillingAuditCustomerRuleImpactCmd() *cobra.Command {
+	var (
+		filter string
+	)
+	c := &cobra.Command{
+		Use:         "customer-rule-impact",
+		Short:       "Show customers affected by rules",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing-audit customer-rule-impact --org-id ORG_ID",
+		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_Audit_showCustomerImpactByRule", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "FinopsBilling_Billing_Audit_showCustomerImpactByRule")
+			if err != nil {
+				return err
+			}
+			_ = effectiveParams
+			params := flexera.FinopsBillingBillingAuditShowCustomerImpactByRuleParams{}
+			if cmd.Flags().Changed("filter") {
+				v := filter
+				params.Filter = &v
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FinopsBillingBillingAuditShowCustomerImpactByRuleWithResponse(cmd.Context(), deps.Config.OrgID, &params)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&filter, "filter", "", "filter (query)")
 	return c
 }

@@ -33,6 +33,7 @@ Validated illustrative body, when available (review before use):
   -h, --help[=true|false]            help for create
   -i, --interactive[=true|false]     edit inputs in a terminal form, review a plan and approve with typed yes
       --name string                  name (body); required by API; Human-readable name for the filter; maxLength: 255; illustrative example: "Cloud Compare by Region 2027-03-14"
+      --page-source string           pageSource (body); Optional UI surface that created the saved filter: analyzeSpend or inventory. Omitted or null values remain unset for both private and shared filters and are returned as null. No server-side default is applied; clients may interpret null as analyzeSpend. Empty strings are not supported.; enum: ["analyzeSpend","inventory"]; illustrative example: "analyzeSpend"
       --visibility string            visibility (body); required by API; Filter visibility scope; enum: ["private","shared"]; illustrative example: "shared"
       --yes[=true|false]             confirm the operation (required for destructive ops)
 ```

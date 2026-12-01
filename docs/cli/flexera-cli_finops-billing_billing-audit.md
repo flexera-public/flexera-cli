@@ -33,4 +33,5 @@ Billing Audit operations (generated from the unified OpenAPI spec)
 
 * [flexera-cli finops-billing](flexera-cli_finops-billing.md)	 - FinOps Billing API
 * [flexera-cli finops-billing billing-audit create](flexera-cli_finops-billing_billing-audit_create.md)	 - Aggregate rule audit data for a month
+* [flexera-cli finops-billing billing-audit customer-rule-impact](flexera-cli_finops-billing_billing-audit_customer-rule-impact.md)	 - Show customers affected by rules
 

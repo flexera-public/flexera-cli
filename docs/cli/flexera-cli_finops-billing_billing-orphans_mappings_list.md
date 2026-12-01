@@ -6,10 +6,12 @@ List Azure cost assignments
 
 List Azure cost assignments
 
-List individual recurring assignments and one-time or unspecified-frequency assignments for the requested month.
-Return a flat list of matching assignments without grouping by destination.
-Filterable fields are chargeDescription, chargeFrequency, targetSubAccountId,
-billingAccountId, and billSource. Order assignments by targetSubAccountId.
+List individual assignments across all months, without grouping by destination.
+Filterable and orderable fields are billMonth, chargeDescription, chargeFrequency,
+targetSubAccountId, billingAccountId, billSource, billingProfileId, productOrderId,
+and commitmentDiscountType. billMonth filters the stored assignment month: recurring
+assignments omit billMonth and do not match a billMonth equality filter.
+By default, order assignments by targetSubAccountId ascending.
 Pagination applies to individual assignments. totalCount counts all matching
 assignments before pagination. Return the persisted metadata directly on each assignment, including
 billing amounts and customer IDs as observed at creation, not live billing data.
@@ -22,14 +24,13 @@ flexera-cli finops-billing billing-orphans mappings list [flags]
 
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
-  flexera-cli finops-billing billing-orphans mappings list --org-id ORG_ID --bill-month BILL_MONTH
+  flexera-cli finops-billing billing-orphans mappings list --org-id ORG_ID
 ```
 
 ### Options
 
 ```
-      --bill-month string          billMonth (query); Discovery month or one-time assignment month in YYYYMM format. Omitted on recurring assignment resources.; required by API; pattern: "^\\d{4}(0[1-9]|1[0-2])$"; illustrative example: "202610"
-      --filter string              filter (query); Filter stored assignments using eq, co, in, and logical and/or.; illustrative example: "chargeFrequency eq 'recurring'"
+      --filter string              filter (query); Filter stored assignments using eq, co, in, and logical and/or.; illustrative example: "billMonth eq '202610'"
   -h, --help[=true|false]          help for list
       --limit int                  limit (query); Return no more than limit values per page; maximum: 100; API default: 50; illustrative example: 50
       --no-paginate[=true|false]   return only the first page (do not follow nextPage)

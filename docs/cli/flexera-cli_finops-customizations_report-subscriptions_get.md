@@ -6,7 +6,7 @@ Show a report subscription
 
 Show a report subscription
 
-Shows a specified report subscription in the organization.
+Shows a specified report subscription in the organization. Private subscriptions are visible only to their owner and organization administrators (org_owner); other callers receive 404 Not Found.
 
 ```
 flexera-cli finops-customizations report-subscriptions get [flags]

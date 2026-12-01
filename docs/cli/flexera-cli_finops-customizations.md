@@ -40,6 +40,7 @@ Service id: finops_customizations
 * [flexera-cli](flexera-cli.md)	 - Flexera One unified API command-line client
 * [flexera-cli finops-customizations currency](flexera-cli_finops-customizations_currency.md)	 - Currency operations (generated from the unified OpenAPI spec)
 * [flexera-cli finops-customizations report-subscriptions](flexera-cli_finops-customizations_report-subscriptions.md)	 - Report Subscriptions operations (generated from the unified OpenAPI spec)
+* [flexera-cli finops-customizations report-subscriptions-status](flexera-cli_finops-customizations_report-subscriptions-status.md)	 - Report Subscriptions Status operations (generated from the unified OpenAPI spec)
 * [flexera-cli finops-customizations rule-based-dimension](flexera-cli_finops-customizations_rule-based-dimension.md)	 - Rule-Based Dimension operations (generated from the unified OpenAPI spec)
 * [flexera-cli finops-customizations saved-filters](flexera-cli_finops-customizations_saved-filters.md)	 - Saved Filters operations (generated from the unified OpenAPI spec)
 * [flexera-cli finops-customizations tag-dimension](flexera-cli_finops-customizations_tag-dimension.md)	 - Tag Dimension operations (generated from the unified OpenAPI spec)

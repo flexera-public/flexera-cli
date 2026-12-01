@@ -6,7 +6,7 @@ SaaS Onboarding: Validate connection
 
 SaaS Onboarding: Validate connection
 
-Synchronously test a SaaS connector's **submitted** credentials against the vendor. Unlike create/update this is not fire-and-forget: it returns a verdict at HTTP 200 for every outcome — `success:true` when the vendor accepts the credentials, otherwise `success:false` with the vendor's HTTP `code` (or 502 unreachable / 504 timeout), a normalized `reason` and a specific `detail`. A malformed/missing body is a 422. Keyed on `provider`; tests submitted values only (no stored-credential testing).
+Synchronously test a SaaS connector's **submitted** credentials against the vendor. Unlike create/update this is not fire-and-forget: it returns a verdict at HTTP 200 for every outcome — `success:true` when the vendor accepts the credentials, otherwise `success:false` with the vendor's HTTP `code` (or 502 unreachable / 504 timeout), a normalized `reason` and a specific `detail`. When the credentials work but a vendor account setting blocks the connector, `code` is absent and `detail` names the setting. A malformed/missing body is a 422. Keyed on `provider`; tests submitted values only (no stored-credential testing). `connectorName` is optional and is not used or persisted by validation.
 
 ```
 flexera-cli unified-onboarding saas-onboarding validate [flags]
@@ -26,7 +26,7 @@ Validated illustrative body, when available (review before use):
 
 ```
       --body string                raw JSON body (inline | @file | @-); overrides body field flags
-      --connector-name string      connectorName (body); required by API; Human-readable connector name.; minLength: 1
+      --connector-name string      connectorName (body); Optional display name; not used or persisted by connection validation.; API default: ""
       --dry-run[=true|false]       print the planned operation as JSON and exit without calling the API
   -h, --help[=true|false]          help for validate
   -i, --interactive[=true|false]   edit inputs in a terminal form, review a plan and approve with typed yes

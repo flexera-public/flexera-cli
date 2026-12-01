@@ -14,7 +14,9 @@ filter, never an assignment selector.
 Exclude matching recurring assignments regardless of discovery month, and exclude
 one-time or unspecified-frequency assignments only for the matching month. Treat
 null source frequencies as oneTime for assignment exclusion only. Match exact description and
-frequency within organization, bill source, and billing account. Exclusion takes
+frequency within organization, bill source, and billing account. A non-null mapping
+productOrderId also requires the same source product order; a null or omitted
+productOrderId matches any source order. Exclusion takes
 effect on save, even before normalization applies the mapping. Clients cannot
 disable this exclusion. Fail the request if assignment lookup is unavailable.
 
@@ -23,8 +25,9 @@ account. Creating mappings requires a specific billSource and validates the curr
 eligible rows for that source and the requested month.
 
 Display rows may be split by currency, billing profile, product order, and customer.
-Selecting a description/frequency selects all eligible matching rows in scope,
-including rows hidden by display filters. Never sum different currencies.
+Selecting a description/frequency and optional productOrderId selects all eligible
+matching rows in scope, including rows hidden by display filters. Other display
+dimensions do not narrow the selection. Never sum different currencies.
 Orderable/filterable fields are chargeDescription, chargeFrequency, billedCost,
 billingProfileId, productOrderId, commitmentDiscountType, and customerId.
 Pagination uses offsets over the current inventory; changes between pages can

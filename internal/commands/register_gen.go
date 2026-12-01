@@ -48,6 +48,7 @@ import (
 	finopsbillingsharedcostrules "github.com/flexera-public/flexera-cli/internal/commands/finopsbilling/sharedcostrules"
 	finopscustomizationscurrency "github.com/flexera-public/flexera-cli/internal/commands/finopscustomizations/currency"
 	finopscustomizationsreportsubscriptions "github.com/flexera-public/flexera-cli/internal/commands/finopscustomizations/reportsubscriptions"
+	finopscustomizationsreportsubscriptionsstatus "github.com/flexera-public/flexera-cli/internal/commands/finopscustomizations/reportsubscriptionsstatus"
 	finopscustomizationsrulebaseddimension "github.com/flexera-public/flexera-cli/internal/commands/finopscustomizations/rulebaseddimension"
 	finopscustomizationssavedfilters "github.com/flexera-public/flexera-cli/internal/commands/finopscustomizations/savedfilters"
 	finopscustomizationstagdimension "github.com/flexera-public/flexera-cli/internal/commands/finopscustomizations/tagdimension"
@@ -62,12 +63,15 @@ import (
 	finopsonboardingbillconnectgcp "github.com/flexera-public/flexera-cli/internal/commands/finopsonboarding/billconnectgcp"
 	finopsonboardingbillconnectsnowflake "github.com/flexera-public/flexera-cli/internal/commands/finopsonboarding/billconnectsnowflake"
 	finopsonboardingprocessinghistory "github.com/flexera-public/flexera-cli/internal/commands/finopsonboarding/processinghistory"
+	fnmsapplication "github.com/flexera-public/flexera-cli/internal/commands/fnms/application"
 	fnmsasset "github.com/flexera-public/flexera-cli/internal/commands/fnms/asset"
 	fnmsinstalledsoftwarev2 "github.com/flexera-public/flexera-cli/internal/commands/fnms/installedsoftwarev2"
 	fnmsinventory "github.com/flexera-public/flexera-cli/internal/commands/fnms/inventory"
 	fnmslicense "github.com/flexera-public/flexera-cli/internal/commands/fnms/license"
+	fnmslicensedapplication "github.com/flexera-public/flexera-cli/internal/commands/fnms/licensedapplication"
 	fnmsreport "github.com/flexera-public/flexera-cli/internal/commands/fnms/report"
 	fnmssystemhealth "github.com/flexera-public/flexera-cli/internal/commands/fnms/systemhealth"
+	fnmssystemtasks "github.com/flexera-public/flexera-cli/internal/commands/fnms/systemtasks"
 	graphqlgraphql "github.com/flexera-public/flexera-cli/internal/commands/graphql/graphql"
 	iamaccesspolicy "github.com/flexera-public/flexera-cli/internal/commands/iam/accesspolicy"
 	iamaccessrule "github.com/flexera-public/flexera-cli/internal/commands/iam/accessrule"
@@ -200,6 +204,7 @@ func RegisterAll(root *cobra.Command) {
 		withChildren(service(&cobra.Command{Use: "finops-customizations"}, "finops-customizations", nil, "FinOps Customizations API", "Commands for the FinOps Customizations API (Flexera FinOps Customizations API, v1).\n\nService id: finops_customizations"),
 			finopscustomizationscurrency.NewCmd(),
 			finopscustomizationsreportsubscriptions.NewCmd(),
+			finopscustomizationsreportsubscriptionsstatus.NewCmd(),
 			finopscustomizationsrulebaseddimension.NewCmd(),
 			finopscustomizationssavedfilters.NewCmd(),
 			finopscustomizationstagdimension.NewCmd(),
@@ -219,12 +224,15 @@ func RegisterAll(root *cobra.Command) {
 			finopsonboardingprocessinghistory.NewCmd(),
 		),
 		withChildren(service(&cobra.Command{Use: "fnms"}, "fnms", nil, "IT Asset Management API", "Commands for the IT Asset Management API (Flexera IT Asset Management API, v1).\n\nService id: fnms"),
+			fnmsapplication.NewCmd(),
 			fnmsasset.NewCmd(),
 			fnmsinstalledsoftwarev2.NewCmd(),
 			fnmsinventory.NewCmd(),
 			fnmslicense.NewCmd(),
+			fnmslicensedapplication.NewCmd(),
 			fnmsreport.NewCmd(),
 			fnmssystemhealth.NewCmd(),
+			fnmssystemtasks.NewCmd(),
 		),
 		service(graphqlgraphql.NewCmd(), "graphql", nil, "GraphQL API", "Commands for the GraphQL API (Flexera GraphQL API, v1).\n\nService id: graphql"),
 		withChildren(service(&cobra.Command{Use: "iam"}, "iam", nil, "Identity and Access Management API", "Commands for the Identity and Access Management API (Flexera Identity and Access Management API, v1).\n\nService id: iam"),

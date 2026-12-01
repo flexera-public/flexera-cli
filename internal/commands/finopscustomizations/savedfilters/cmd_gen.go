@@ -46,6 +46,7 @@ func newSavedFiltersCreateCmd() *cobra.Command {
 		fDescription      string
 		fDimensions       []string
 		fName             string
+		fPageSource       string
 		fVisibility       string
 		dryRun            bool
 		yes               bool
@@ -84,6 +85,9 @@ func newSavedFiltersCreateCmd() *cobra.Command {
 			}
 			if cmd.Flags().Changed("name") {
 				fields["name"] = fName
+			}
+			if cmd.Flags().Changed("page-source") {
+				fields["pageSource"] = fPageSource
 			}
 			if cmd.Flags().Changed("visibility") {
 				fields["visibility"] = fVisibility
@@ -163,6 +167,7 @@ func newSavedFiltersCreateCmd() *cobra.Command {
 	c.Flags().StringVar(&fDescription, "description", "", "description (body)")
 	c.Flags().StringSliceVar(&fDimensions, "dimensions", nil, "dimensions (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
+	c.Flags().StringVar(&fPageSource, "page-source", "", "pageSource (body)")
 	c.Flags().StringVar(&fVisibility, "visibility", "", "visibility (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
@@ -295,6 +300,7 @@ func newSavedFiltersListCmd() *cobra.Command {
 	var (
 		limit       int
 		orderBy     string
+		filter      string
 		visibility  string
 		favoriteIDs string
 		noPaginate  bool
@@ -322,6 +328,10 @@ func newSavedFiltersListCmd() *cobra.Command {
 			if cmd.Flags().Changed("order-by") {
 				v := orderBy
 				params.OrderBy = &v
+			}
+			if cmd.Flags().Changed("filter") {
+				v := filter
+				params.Filter = &v
 			}
 			if cmd.Flags().Changed("visibility") {
 				ev := flexera.FinopsCustomizationsSavedFiltersIndexParamsVisibility(visibility)
@@ -366,6 +376,7 @@ func newSavedFiltersListCmd() *cobra.Command {
 	}
 	c.Flags().IntVar(&limit, "limit", 0, "limit (query)")
 	c.Flags().StringVar(&orderBy, "order-by", "", "orderBy (query)")
+	c.Flags().StringVar(&filter, "filter", "", "filter (query)")
 	c.Flags().StringVar(&visibility, "visibility", "", "visibility (query)")
 	c.Flags().StringVar(&favoriteIDs, "favorite-ids", "", "favoriteIds (query)")
 	c.Flags().BoolVar(&noPaginate, "no-paginate", false, "return only the first page (do not follow nextPage)")

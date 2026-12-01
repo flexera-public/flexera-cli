@@ -27,12 +27,12 @@ Validated illustrative body, when available (review before use):
 ```
       --body string                raw JSON body (inline | @file | @-); overrides body field flags
       --dry-run[=true|false]       print the planned operation as JSON and exit without calling the API
-      --enabled[=true|false]       enabled (body); Updated active state.; illustrative example: false
+      --enabled[=true|false]       enabled (body); Updated active state.; illustrative example: true
   -h, --help[=true|false]          help for update
       --id string                  id (path, required); Identifier of the report subscription (UUID); required by API; format: uuid; illustrative example: "550e8400-e29b-41d4-a716-446655440000"
   -i, --interactive[=true|false]   edit inputs in a terminal form, review a plan and approve with typed yes
       --name string                name (body); Updated name.; maxLength: 255; illustrative example: "Monthly Cloud Cost"
-      --visibility string          visibility (body); Updated visibility scope.; enum: ["private","shared"]; illustrative example: "shared"
+      --visibility string          visibility (body); Updated visibility scope.; enum: ["private","shared"]; illustrative example: "private"
       --yes[=true|false]           confirm the operation (required for destructive ops)
 ```
 

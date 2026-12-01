@@ -28,10 +28,254 @@ func NewCmd() *cobra.Command {
 		Use:   "license",
 		Short: "License operations (generated from the unified OpenAPI spec)",
 	}
+	clipkg.AddCommandAt(c, []string{"consumption-async"}, newLicenseConsumptionAsyncStartCmd())
+	clipkg.AddCommandAt(c, []string{"devices-async"}, newLicenseDevicesAsyncStartCmd())
+	clipkg.AddCommandAt(c, []string{"licenses-async"}, newLicenseLicensesAsyncStartCmd())
 	clipkg.AddCommandAt(c, nil, newLicenseAttributesCmd())
 	clipkg.AddCommandAt(c, nil, newLicenseEntitlementsCmd())
+	clipkg.AddCommandAt(c, []string{"licenses-async"}, newLicenseLicensesAsyncRetrieveCmd())
+	clipkg.AddCommandAt(c, []string{"licenses-async"}, newLicenseLicensesAsyncStatusCmd())
+	clipkg.AddCommandAt(c, []string{"licenses", "consumption-async"}, newLicenseLicensesConsumptionAsyncRetrieveCmd())
+	clipkg.AddCommandAt(c, []string{"licenses", "consumption-async"}, newLicenseLicensesConsumptionAsyncStatusCmd())
+	clipkg.AddCommandAt(c, []string{"licenses", "devices-async"}, newLicenseLicensesDevicesAsyncRetrieveCmd())
+	clipkg.AddCommandAt(c, []string{"licenses", "devices-async"}, newLicenseLicensesDevicesAsyncStatusCmd())
 	clipkg.AddCommandAt(c, []string{"licenses"}, newLicenseLicensesAllocationCmd())
 	clipkg.AddCommandAt(c, []string{"licenses"}, newLicenseLicensesDeallocationCmd())
+	return c
+}
+
+// newLicenseConsumptionAsyncStartCmd — POST /fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async (operationId: Fnms_License_consumption_async)
+func newLicenseConsumptionAsyncStartCmd() *cobra.Command {
+	var (
+		licenseID         string
+		limit             int64
+		forceNewExecution bool
+		dryRun            bool
+		yes               bool
+	)
+	c := &cobra.Command{
+		Use:         "start",
+		Short:       "Initiate an async license consumption extraction",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license consumption-async start --org-id ORG_ID --license-id LICENSE_ID\n  flexera-cli fnms license consumption-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_consumption_async", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_consumption_async")
+			if err != nil {
+				return err
+			}
+			if strings.TrimSpace(licenseID) == "" {
+				return fmt.Errorf("--license-id is required")
+			}
+			params := flexera.FnmsLicenseConsumptionAsyncParams{}
+			if cmd.Flags().Changed("limit") {
+				v := limit
+				params.Limit = &v
+			}
+			if cmd.Flags().Changed("force-new-execution") {
+				v := forceNewExecution
+				params.ForceNewExecution = &v
+			}
+			planParams := effectiveParams
+			writePlan := clipkg.Plan{Command: cmd.CommandPath(), Method: "POST", Path: "/fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async", Params: planParams, Destructive: false}
+			writePlan.OrgID = deps.Config.OrgID
+			planParams["org-id"] = deps.Config.OrgID
+			var writeDone bool
+			var werr error
+			writeDone, werr = clipkg.ConfirmPlan(dryRun, yes, deps.Stdout, writePlan, deps.Printer)
+			if werr != nil {
+				return werr
+			} else if writeDone {
+				return nil
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseConsumptionAsyncWithResponse(cmd.Context(), int64(deps.Config.OrgID), licenseID, &params)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 202:
+				if resp.JSON202 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON202)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&licenseID, "license-id", "", "licenseId (path, required)")
+	c.Flags().Int64Var(&limit, "limit", 0, "limit (query)")
+	c.Flags().BoolVar(&forceNewExecution, "force-new-execution", false, "forceNewExecution (query)")
+	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
+	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	return c
+}
+
+// newLicenseDevicesAsyncStartCmd — POST /fnms/v1/orgs/{orgId}/licenses/{licenseId}/devices-async (operationId: Fnms_License_devices_async)
+func newLicenseDevicesAsyncStartCmd() *cobra.Command {
+	var (
+		licenseID string
+		limit     int64
+		dryRun    bool
+		yes       bool
+	)
+	c := &cobra.Command{
+		Use:         "start",
+		Short:       "Initiate an async licensed devices extraction",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license devices-async start --org-id ORG_ID --license-id LICENSE_ID\n  flexera-cli fnms license devices-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_devices_async", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_devices_async")
+			if err != nil {
+				return err
+			}
+			if strings.TrimSpace(licenseID) == "" {
+				return fmt.Errorf("--license-id is required")
+			}
+			params := flexera.FnmsLicenseDevicesAsyncParams{}
+			if cmd.Flags().Changed("limit") {
+				v := limit
+				params.Limit = &v
+			}
+			planParams := effectiveParams
+			writePlan := clipkg.Plan{Command: cmd.CommandPath(), Method: "POST", Path: "/fnms/v1/orgs/{orgId}/licenses/{licenseId}/devices-async", Params: planParams, Destructive: false}
+			writePlan.OrgID = deps.Config.OrgID
+			planParams["org-id"] = deps.Config.OrgID
+			var writeDone bool
+			var werr error
+			writeDone, werr = clipkg.ConfirmPlan(dryRun, yes, deps.Stdout, writePlan, deps.Printer)
+			if werr != nil {
+				return werr
+			} else if writeDone {
+				return nil
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseDevicesAsyncWithResponse(cmd.Context(), int64(deps.Config.OrgID), licenseID, &params)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 202:
+				if resp.JSON202 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON202)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&licenseID, "license-id", "", "licenseId (path, required)")
+	c.Flags().Int64Var(&limit, "limit", 0, "limit (query)")
+	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
+	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	return c
+}
+
+// newLicenseLicensesAsyncStartCmd — POST /fnms/v1/orgs/{orgId}/licenses-async (operationId: Fnms_License_licenses_async)
+func newLicenseLicensesAsyncStartCmd() *cobra.Command {
+	var (
+		filter            string
+		limit             int64
+		forceNewExecution bool
+		dryRun            bool
+		yes               bool
+	)
+	c := &cobra.Command{
+		Use:         "start",
+		Short:       "Initiate an async license execution",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses-async start --org-id ORG_ID\n  flexera-cli fnms license licenses-async start --org-id ORG_ID --dry-run",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_licenses_async", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_licenses_async")
+			if err != nil {
+				return err
+			}
+			params := flexera.FnmsLicenseLicensesAsyncParams{}
+			if cmd.Flags().Changed("filter") {
+				v := filter
+				params.Filter = &v
+			}
+			if cmd.Flags().Changed("limit") {
+				v := limit
+				params.Limit = &v
+			}
+			if cmd.Flags().Changed("force-new-execution") {
+				v := forceNewExecution
+				params.ForceNewExecution = &v
+			}
+			planParams := effectiveParams
+			writePlan := clipkg.Plan{Command: cmd.CommandPath(), Method: "POST", Path: "/fnms/v1/orgs/{orgId}/licenses-async", Params: planParams, Destructive: false}
+			writePlan.OrgID = deps.Config.OrgID
+			planParams["org-id"] = deps.Config.OrgID
+			var writeDone bool
+			var werr error
+			writeDone, werr = clipkg.ConfirmPlan(dryRun, yes, deps.Stdout, writePlan, deps.Printer)
+			if werr != nil {
+				return werr
+			} else if writeDone {
+				return nil
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseLicensesAsyncWithResponse(cmd.Context(), int64(deps.Config.OrgID), &params)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 202:
+				if resp.JSON202 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON202)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&filter, "filter", "", "filter (query)")
+	c.Flags().Int64Var(&limit, "limit", 0, "limit (query)")
+	c.Flags().BoolVar(&forceNewExecution, "force-new-execution", false, "forceNewExecution (query)")
+	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
+	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
 	return c
 }
 
@@ -152,6 +396,377 @@ func newLicenseEntitlementsCmd() *cobra.Command {
 	}
 	c.Flags().Int64Var(&offset, "offset", 0, "offset (query)")
 	c.Flags().Int64Var(&limit, "limit", 0, "limit (query)")
+	return c
+}
+
+// newLicenseLicensesAsyncRetrieveCmd — GET /fnms/v1/orgs/{orgId}/licenses-async/{jobId}/retrieve (operationId: Fnms_License_licenses_async_retrieve)
+func newLicenseLicensesAsyncRetrieveCmd() *cobra.Command {
+	var (
+		jobID string
+		page  int64
+		view  string
+	)
+	c := &cobra.Command{
+		Use:         "retrieve",
+		Short:       "Retrieve async license execution results",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses-async retrieve --org-id ORG_ID --job-id JOB_ID",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_licenses_async_retrieve", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_licenses_async_retrieve")
+			if err != nil {
+				return err
+			}
+			_ = effectiveParams
+			if strings.TrimSpace(jobID) == "" {
+				return fmt.Errorf("--job-id is required")
+			}
+			params := flexera.FnmsLicenseLicensesAsyncRetrieveParams{}
+			if cmd.Flags().Changed("page") {
+				v := page
+				params.Page = &v
+			}
+			if cmd.Flags().Changed("view") {
+				ev := flexera.FnmsLicenseLicensesAsyncRetrieveParamsView(view)
+				params.View = &ev
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseLicensesAsyncRetrieveWithResponse(cmd.Context(), int64(deps.Config.OrgID), jobID, &params)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&jobID, "job-id", "", "jobId (path, required)")
+	c.Flags().Int64Var(&page, "page", 0, "page (query)")
+	c.Flags().StringVar(&view, "view", "", "view (query)")
+	return c
+}
+
+// newLicenseLicensesAsyncStatusCmd — GET /fnms/v1/orgs/{orgId}/licenses-async/{jobId}/status (operationId: Fnms_License_licenses_async_status)
+func newLicenseLicensesAsyncStatusCmd() *cobra.Command {
+	var (
+		jobID string
+	)
+	c := &cobra.Command{
+		Use:         "status",
+		Short:       "Get async license execution status",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses-async status --org-id ORG_ID --job-id JOB_ID",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_licenses_async_status", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_licenses_async_status")
+			if err != nil {
+				return err
+			}
+			_ = effectiveParams
+			if strings.TrimSpace(jobID) == "" {
+				return fmt.Errorf("--job-id is required")
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseLicensesAsyncStatusWithResponse(cmd.Context(), int64(deps.Config.OrgID), jobID)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&jobID, "job-id", "", "jobId (path, required)")
+	return c
+}
+
+// newLicenseLicensesConsumptionAsyncRetrieveCmd — GET /fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async/{jobId}/retrieve (operationId: Fnms_License_consumption_async_retrieve)
+func newLicenseLicensesConsumptionAsyncRetrieveCmd() *cobra.Command {
+	var (
+		licenseID string
+		jobID     string
+		page      int64
+		view      string
+	)
+	c := &cobra.Command{
+		Use:         "retrieve",
+		Short:       "Retrieve async license consumption extraction results",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses consumption-async retrieve --org-id ORG_ID --license-id LICENSE_ID --job-id JOB_ID",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_consumption_async_retrieve", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_consumption_async_retrieve")
+			if err != nil {
+				return err
+			}
+			_ = effectiveParams
+			if strings.TrimSpace(licenseID) == "" {
+				return fmt.Errorf("--license-id is required")
+			}
+			if strings.TrimSpace(jobID) == "" {
+				return fmt.Errorf("--job-id is required")
+			}
+			params := flexera.FnmsLicenseConsumptionAsyncRetrieveParams{}
+			if cmd.Flags().Changed("page") {
+				v := page
+				params.Page = &v
+			}
+			if cmd.Flags().Changed("view") {
+				ev := flexera.FnmsLicenseConsumptionAsyncRetrieveParamsView(view)
+				params.View = &ev
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseConsumptionAsyncRetrieveWithResponse(cmd.Context(), int64(deps.Config.OrgID), licenseID, jobID, &params)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&licenseID, "license-id", "", "licenseId (path, required)")
+	c.Flags().StringVar(&jobID, "job-id", "", "jobId (path, required)")
+	c.Flags().Int64Var(&page, "page", 0, "page (query)")
+	c.Flags().StringVar(&view, "view", "", "view (query)")
+	return c
+}
+
+// newLicenseLicensesConsumptionAsyncStatusCmd — GET /fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async/{jobId}/status (operationId: Fnms_License_consumption_async_status)
+func newLicenseLicensesConsumptionAsyncStatusCmd() *cobra.Command {
+	var (
+		licenseID string
+		jobID     string
+	)
+	c := &cobra.Command{
+		Use:         "status",
+		Short:       "Get async license consumption extraction status",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses consumption-async status --org-id ORG_ID --license-id LICENSE_ID --job-id JOB_ID",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_consumption_async_status", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_consumption_async_status")
+			if err != nil {
+				return err
+			}
+			_ = effectiveParams
+			if strings.TrimSpace(licenseID) == "" {
+				return fmt.Errorf("--license-id is required")
+			}
+			if strings.TrimSpace(jobID) == "" {
+				return fmt.Errorf("--job-id is required")
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseConsumptionAsyncStatusWithResponse(cmd.Context(), int64(deps.Config.OrgID), licenseID, jobID)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&licenseID, "license-id", "", "licenseId (path, required)")
+	c.Flags().StringVar(&jobID, "job-id", "", "jobId (path, required)")
+	return c
+}
+
+// newLicenseLicensesDevicesAsyncRetrieveCmd — GET /fnms/v1/orgs/{orgId}/licenses/{licenseId}/devices-async/{jobId}/retrieve (operationId: Fnms_License_devices_async_retrieve)
+func newLicenseLicensesDevicesAsyncRetrieveCmd() *cobra.Command {
+	var (
+		licenseID string
+		jobID     string
+		page      int64
+		view      string
+	)
+	c := &cobra.Command{
+		Use:         "retrieve",
+		Short:       "Retrieve async licensed devices extraction results",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses devices-async retrieve --org-id ORG_ID --license-id LICENSE_ID --job-id JOB_ID",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_devices_async_retrieve", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_devices_async_retrieve")
+			if err != nil {
+				return err
+			}
+			_ = effectiveParams
+			if strings.TrimSpace(licenseID) == "" {
+				return fmt.Errorf("--license-id is required")
+			}
+			if strings.TrimSpace(jobID) == "" {
+				return fmt.Errorf("--job-id is required")
+			}
+			params := flexera.FnmsLicenseDevicesAsyncRetrieveParams{}
+			if cmd.Flags().Changed("page") {
+				v := page
+				params.Page = &v
+			}
+			if cmd.Flags().Changed("view") {
+				ev := flexera.FnmsLicenseDevicesAsyncRetrieveParamsView(view)
+				params.View = &ev
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseDevicesAsyncRetrieveWithResponse(cmd.Context(), int64(deps.Config.OrgID), licenseID, jobID, &params)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&licenseID, "license-id", "", "licenseId (path, required)")
+	c.Flags().StringVar(&jobID, "job-id", "", "jobId (path, required)")
+	c.Flags().Int64Var(&page, "page", 0, "page (query)")
+	c.Flags().StringVar(&view, "view", "", "view (query)")
+	return c
+}
+
+// newLicenseLicensesDevicesAsyncStatusCmd — GET /fnms/v1/orgs/{orgId}/licenses/{licenseId}/devices-async/{jobId}/status (operationId: Fnms_License_devices_async_status)
+func newLicenseLicensesDevicesAsyncStatusCmd() *cobra.Command {
+	var (
+		licenseID string
+		jobID     string
+	)
+	c := &cobra.Command{
+		Use:         "status",
+		Short:       "Get async licensed devices extraction status",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses devices-async status --org-id ORG_ID --license-id LICENSE_ID --job-id JOB_ID",
+		Annotations: map[string]string{"flexera.operationId": "Fnms_License_devices_async_status", "flexera.output": "structured", "flexera.validation": "params"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "Fnms_License_devices_async_status")
+			if err != nil {
+				return err
+			}
+			_ = effectiveParams
+			if strings.TrimSpace(licenseID) == "" {
+				return fmt.Errorf("--license-id is required")
+			}
+			if strings.TrimSpace(jobID) == "" {
+				return fmt.Errorf("--job-id is required")
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FnmsLicenseDevicesAsyncStatusWithResponse(cmd.Context(), int64(deps.Config.OrgID), licenseID, jobID)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&licenseID, "license-id", "", "licenseId (path, required)")
+	c.Flags().StringVar(&jobID, "job-id", "", "jobId (path, required)")
 	return c
 }
 

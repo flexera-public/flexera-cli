@@ -6,12 +6,12 @@ Replace an Azure cost assignment destination
 
 Replace an Azure cost assignment destination
 
-Replace the only mutable field, targetSubAccountId, using the ETag from show.
-Organization, source, billing account, frequency, optional month, and description
+Replace the only mutable field, targetSubAccountId. Optionally provide the ETag from show in If-Match to guard against concurrent modifications.
+Organization, source, billing account, frequency, optional month, description, and product order
 are immutable. Destination parentage is the caller's responsibility. A changed destination requires
 normalization reprocessing; an unchanged replacement does not reset applied state.
 The saved display metadata is immutable and is preserved and returned unchanged.
-Missing If-Match is a bad request; an outdated ETag returns 412.
+Without If-Match, no version check is performed; an outdated ETag returns 412.
 
 ```
 flexera-cli finops-billing billing-orphans mappings replace [flags]

@@ -30,6 +30,7 @@ func NewCmd() *cobra.Command {
 	}
 	clipkg.AddCommandAt(c, nil, newInvoicesRetryCmd())
 	clipkg.AddCommandAt(c, nil, newInvoicesCreateCmd())
+	clipkg.AddCommandAt(c, nil, newInvoicesCurrencyContextCmd())
 	clipkg.AddCommandAt(c, nil, newInvoicesGetCmd())
 	clipkg.AddCommandAt(c, nil, newInvoicesListCmd())
 	return c
@@ -271,6 +272,134 @@ func newInvoicesCreateCmd() *cobra.Command {
 	c.Flags().BoolVar(&fIsCreateTemplate, "is-create-template", false, "isCreateTemplate (body)")
 	c.Flags().StringVar(&fIssueDate, "issue-date", "", "issueDate (body)")
 	c.Flags().StringVar(&fLogo, "logo", "", "logo (body)")
+	c.Flags().StringVar(&fPeriodType, "period-type", "", "periodType (body)")
+	c.Flags().StringVar(&fStartDate, "start-date", "", "startDate (body)")
+	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
+	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
+	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
+	c.Flags().BoolVarP(&interactive, "interactive", "i", false, "edit inputs in a terminal form, review a plan and approve with typed yes")
+	return c
+}
+
+// newInvoicesCurrencyContextCmd — POST /finops-billing/v1/orgs/{orgId}/invoices/currency-context (operationId: FinopsBilling_Invoices_currencyContext)
+func newInvoicesCurrencyContextCmd() *cobra.Command {
+	var (
+		bodyRaw     string
+		fCostMetric string
+		fEndDate    string
+		fPeriodType string
+		fStartDate  string
+		dryRun      bool
+		yes         bool
+		interactive bool
+	)
+	c := &cobra.Command{
+		Use:         "currency-context",
+		Short:       "Resolve invoice currency context",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing invoices currency-context --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing invoices currency-context --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing invoices currency-context --example > request.json",
+		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Invoices_currencyContext", "flexera.output": "structured", "flexera.validation": "body"},
+		Args:        cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if interactive {
+				if err := clipkg.GuardInteractive(cmd, bodyRaw); err != nil {
+					return err
+				}
+				if err := clipkg.GatherInteractiveParams(cmd, "FinopsBilling_Invoices_currencyContext"); err != nil {
+					return err
+				}
+			}
+			// Parse formatted query flags before client creation/authentication.
+			deps := clipkg.DepsFrom(cmd.Context())
+			effectiveParams, err := clipkg.ValidateCommandParams(cmd, "FinopsBilling_Invoices_currencyContext")
+			if err != nil {
+				return err
+			}
+			fields := map[string]any{}
+			if cmd.Flags().Changed("cost-metric") {
+				fields["costMetric"] = fCostMetric
+			}
+			if cmd.Flags().Changed("end-date") {
+				fields["endDate"] = fEndDate
+			}
+			if cmd.Flags().Changed("period-type") {
+				fields["periodType"] = fPeriodType
+			}
+			if cmd.Flags().Changed("start-date") {
+				fields["startDate"] = fStartDate
+			}
+			var typed any
+			if len(fields) > 0 {
+				typed = fields
+			}
+			raw, err := clipkg.ResolveBody(bodyRaw, typed, cmd.InOrStdin())
+			if err != nil {
+				return err
+			}
+			if len(raw) == 0 {
+				if !interactive {
+					return clipkg.Exit(2, fmt.Errorf("a request body is required: pass --body (inline JSON, @file, or @-) or the body field flags"))
+				}
+			}
+			if interactive {
+				raw, err = clipkg.GatherInteractiveBody(cmd, "FinopsBilling_Invoices_currencyContext", raw)
+				if err != nil {
+					return err
+				}
+			}
+			var body flexera.FinopsBillingInvoicesCurrencyContextJSONRequestBody
+			noValidate, err := cmd.Flags().GetBool(clipkg.FlagNoValidate)
+			if err != nil {
+				return clipkg.Exit(2, err)
+			}
+			effectiveBody, validation, requestSchema, err := clipkg.PrepareRequestBody("FinopsBilling_Invoices_currencyContext", raw, &body, noValidate)
+			if err != nil {
+				return err
+			}
+			planParams := effectiveParams
+			writePlan := clipkg.Plan{Command: cmd.CommandPath(), Method: "POST", Path: "/finops-billing/v1/orgs/{orgId}/invoices/currency-context", Params: planParams, Destructive: false}
+			writePlan.OrgID = deps.Config.OrgID
+			planParams["org-id"] = deps.Config.OrgID
+			writePlan.Body, writePlan.Validation, writePlan.RequestSchema = effectiveBody, validation, requestSchema
+			var writeDone bool
+			var werr error
+			if interactive {
+				writeDone, werr = clipkg.ConfirmInteractive(cmd, dryRun, yes, writePlan, deps.Printer)
+			} else {
+				writeDone, werr = clipkg.ConfirmPlan(dryRun, yes, deps.Stdout, writePlan, deps.Printer)
+			}
+			if werr != nil {
+				return werr
+			} else if writeDone {
+				return nil
+			}
+			client, err := deps.APIClient()
+			if err != nil {
+				return err
+			}
+			resp, err := client.FinopsBillingInvoicesCurrencyContextWithResponse(cmd.Context(), deps.Config.OrgID, body)
+			if err != nil {
+				return err
+			}
+			switch resp.StatusCode() {
+			case 200:
+				if resp.JSON200 == nil {
+					return flexera.ResponseError(resp.StatusCode(), resp.Body)
+				}
+				if deps.TypedOutput() {
+					return deps.Printer.Render(deps.Stdout, deps.Config.Output, resp.JSON200)
+				}
+				result, err := clipkg.DecodeResponseJSON(resp.Body)
+				if err != nil {
+					return err
+				}
+				return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
+			default:
+				return flexera.ResponseError(resp.StatusCode(), resp.Body)
+			}
+		},
+	}
+	c.Flags().StringVar(&fCostMetric, "cost-metric", "", "costMetric (body)")
+	c.Flags().StringVar(&fEndDate, "end-date", "", "endDate (body)")
 	c.Flags().StringVar(&fPeriodType, "period-type", "", "periodType (body)")
 	c.Flags().StringVar(&fStartDate, "start-date", "", "startDate (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")

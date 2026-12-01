@@ -33,6 +33,9 @@ License operations (generated from the unified OpenAPI spec)
 
 * [flexera-cli fnms](flexera-cli_fnms.md)	 - IT Asset Management API
 * [flexera-cli fnms license attributes](flexera-cli_fnms_license_attributes.md)	 - List license attributes
+* [flexera-cli fnms license consumption-async](flexera-cli_fnms_license_consumption-async.md)	 - consumption-async operations
+* [flexera-cli fnms license devices-async](flexera-cli_fnms_license_devices-async.md)	 - devices-async operations
 * [flexera-cli fnms license entitlements](flexera-cli_fnms_license_entitlements.md)	 - List license entitlements
 * [flexera-cli fnms license licenses](flexera-cli_fnms_license_licenses.md)	 - licenses operations
+* [flexera-cli fnms license licenses-async](flexera-cli_fnms_license_licenses-async.md)	 - licenses-async operations
 

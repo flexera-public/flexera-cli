@@ -453,7 +453,6 @@ func newBillingOrphansChargesCmd() *cobra.Command {
 // newBillingOrphansMappingsListCmd — GET /finops-billing/v1/orgs/{orgId}/orphan/mappings (operationId: FinopsBilling_Billing_Orphans_indexAzureCostAssignments)
 func newBillingOrphansMappingsListCmd() *cobra.Command {
 	var (
-		billMonth  string
 		filter     string
 		orderBy    string
 		limit      int
@@ -463,7 +462,7 @@ func newBillingOrphansMappingsListCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "list",
 		Short:       "List Azure cost assignments",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing-orphans mappings list --org-id ORG_ID --bill-month BILL_MONTH",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing-orphans mappings list --org-id ORG_ID",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_Orphans_indexAzureCostAssignments", "flexera.output": "structured", "flexera.validation": "params"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -475,9 +474,6 @@ func newBillingOrphansMappingsListCmd() *cobra.Command {
 			}
 			_ = effectiveParams
 			params := flexera.FinopsBillingBillingOrphansIndexAzureCostAssignmentsParams{}
-			if cmd.Flags().Changed("bill-month") {
-				params.BillMonth = billMonth
-			}
 			if cmd.Flags().Changed("filter") {
 				v := filter
 				params.Filter = &v
@@ -523,7 +519,6 @@ func newBillingOrphansMappingsListCmd() *cobra.Command {
 			return deps.Printer.Render(deps.Stdout, deps.Config.Output, result)
 		},
 	}
-	c.Flags().StringVar(&billMonth, "bill-month", "", "billMonth (query)")
 	c.Flags().StringVar(&filter, "filter", "", "filter (query)")
 	c.Flags().StringVar(&orderBy, "order-by", "", "orderBy (query)")
 	c.Flags().IntVar(&limit, "limit", 0, "limit (query)")

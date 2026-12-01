@@ -7,6 +7,10 @@ Update a Databricks bill connect
 Update a Databricks bill connect
 
 Updates an existing Databricks bill connect.
+Bill Connects provisioned through Unified Onboarding are read-only in this API. Update and delete operations will be rejected with a 403 Forbidden. Use Unified Onboarding to manage these resources.
+You can identify these Bill Connects by the onboardingOrigin field:
+- "platform": created via Unified Onboarding
+- "finops": created and managed through this API (default)
 
 ```
 flexera-cli finops-onboarding bill-connect databricks update [flags]

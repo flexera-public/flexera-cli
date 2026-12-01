@@ -33,6 +33,7 @@ Invoices operations (generated from the unified OpenAPI spec)
 
 * [flexera-cli finops-billing](flexera-cli_finops-billing.md)	 - FinOps Billing API
 * [flexera-cli finops-billing invoices create](flexera-cli_finops-billing_invoices_create.md)	 - Create an invoice
+* [flexera-cli finops-billing invoices currency-context](flexera-cli_finops-billing_invoices_currency-context.md)	 - Resolve invoice currency context
 * [flexera-cli finops-billing invoices get](flexera-cli_finops-billing_invoices_get.md)	 - Show an invoice
 * [flexera-cli finops-billing invoices list](flexera-cli_finops-billing_invoices_list.md)	 - Index invoices
 * [flexera-cli finops-billing invoices retry](flexera-cli_finops-billing_invoices_retry.md)	 - Retry an invoice

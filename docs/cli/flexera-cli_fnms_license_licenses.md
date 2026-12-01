@@ -33,5 +33,7 @@ licenses operations
 
 * [flexera-cli fnms license](flexera-cli_fnms_license.md)	 - License operations (generated from the unified OpenAPI spec)
 * [flexera-cli fnms license licenses allocation](flexera-cli_fnms_license_licenses_allocation.md)	 - Allocate a license to users/devices
+* [flexera-cli fnms license licenses consumption-async](flexera-cli_fnms_license_licenses_consumption-async.md)	 - consumption-async operations
 * [flexera-cli fnms license licenses deallocation](flexera-cli_fnms_license_licenses_deallocation.md)	 - Deallocate a license from users/devices.
+* [flexera-cli fnms license licenses devices-async](flexera-cli_fnms_license_licenses_devices-async.md)	 - devices-async operations
 

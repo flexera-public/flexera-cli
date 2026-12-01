@@ -6,11 +6,11 @@ Delete an Azure cost assignment
 
 Delete an Azure cost assignment
 
-Delete an individual mapping using the ETag from show.
+Delete an individual mapping. Optionally provide the ETag from show in If-Match to guard against concurrent modifications.
 Eligible charges become discoverable again once the mapping is deleted.
 Deletion does not immediately revert attribution in processed billing data;
 normalization reprocessing is required. Existing work-order snapshots remain unchanged.
-Missing If-Match is a bad request; an outdated ETag returns 412.
+Without If-Match, no version check is performed; an outdated ETag returns 412.
 
 ```
 flexera-cli finops-billing billing-orphans mappings delete [flags]

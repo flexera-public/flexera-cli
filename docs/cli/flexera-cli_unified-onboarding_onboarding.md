@@ -32,6 +32,8 @@ Onboarding operations (generated from the unified OpenAPI spec)
 ### SEE ALSO
 
 * [flexera-cli unified-onboarding](flexera-cli_unified-onboarding.md)	 - Unified Onboarding API
+* [flexera-cli unified-onboarding onboarding databricks](flexera-cli_unified-onboarding_onboarding_databricks.md)	 - databricks operations
+* [flexera-cli unified-onboarding onboarding databricks-validate](flexera-cli_unified-onboarding_onboarding_databricks-validate.md)	 - Databricks Onboarding: Validate connection
 * [flexera-cli unified-onboarding onboarding delete](flexera-cli_unified-onboarding_onboarding_delete.md)	 - Onboarding: Delete
 * [flexera-cli unified-onboarding onboarding gcp](flexera-cli_unified-onboarding_onboarding_gcp.md)	 - gcp operations
 * [flexera-cli unified-onboarding onboarding snowflake](flexera-cli_unified-onboarding_onboarding_snowflake.md)	 - snowflake operations
