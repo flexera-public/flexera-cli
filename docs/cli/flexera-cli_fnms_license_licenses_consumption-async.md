@@ -33,5 +33,6 @@ consumption-async operations
 
 * [flexera-cli fnms license licenses](flexera-cli_fnms_license_licenses.md)	 - licenses operations
 * [flexera-cli fnms license licenses consumption-async retrieve](flexera-cli_fnms_license_licenses_consumption-async_retrieve.md)	 - Retrieve async license consumption extraction results
+* [flexera-cli fnms license licenses consumption-async start](flexera-cli_fnms_license_licenses_consumption-async_start.md)	 - Initiate an async license consumption extraction
 * [flexera-cli fnms license licenses consumption-async status](flexera-cli_fnms_license_licenses_consumption-async_status.md)	 - Get async license consumption extraction status
 

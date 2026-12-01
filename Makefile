@@ -39,7 +39,7 @@ COMMIT         ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown
 DATE           ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 LDFLAGS        := -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.buildDate=$(DATE)
 
-.PHONY: all update-deps update-unified-openapi build install test test-integration coverage-report coverage-html coverage-check check-client-coverage completions docs clean
+.PHONY: all update-deps update-unified-openapi build install test test-integration coverage-report coverage-html coverage-check check-client-coverage verify-generated completions docs clean
 
 # all updates Go dependencies and regenerates the CLI from the committed,
 # pinned OpenAPI spec.
@@ -119,6 +119,24 @@ coverage-check: $(COVER_PROFILE)
 # OpenAPI operation behind them, which cmd/gencli therefore cannot see.
 check-client-coverage:
 	go run ./cmd/checkcoverage
+
+# verify-generated fails when committed generated artifacts differ from what
+# the generators produce. It compares against HEAD, so it requires a clean
+# tree first; otherwise uncommitted edits would be misreported as drift.
+verify-generated:
+	@if [ -n "$$(git status --porcelain)" ]; then \
+		echo "error: verify-generated needs a clean working tree (it compares regenerated output against HEAD)." >&2; \
+		echo "Commit or stash these changes first:" >&2; \
+		git status --short >&2; \
+		exit 1; \
+	fi
+	$(MAKE) generate completions docs
+	@if [ -n "$$(git status --porcelain)" ]; then \
+		echo "error: generated artifacts are out of date. Run 'make generate completions docs' and commit every resulting change (including new files):" >&2; \
+		git status --short >&2; \
+		exit 1; \
+	fi
+	@echo "generated artifacts are up to date"
 
 clean:
 	rm -f flexera-cli $(COVER_PROFILE) $(COVER_HTML)

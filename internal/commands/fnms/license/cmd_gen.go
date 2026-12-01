@@ -28,8 +28,8 @@ func NewCmd() *cobra.Command {
 		Use:   "license",
 		Short: "License operations (generated from the unified OpenAPI spec)",
 	}
-	clipkg.AddCommandAt(c, []string{"consumption-async"}, newLicenseConsumptionAsyncStartCmd())
-	clipkg.AddCommandAt(c, []string{"devices-async"}, newLicenseDevicesAsyncStartCmd())
+	clipkg.AddCommandAt(c, []string{"licenses", "consumption-async"}, newLicenseLicensesConsumptionAsyncStartCmd())
+	clipkg.AddCommandAt(c, []string{"licenses", "devices-async"}, newLicenseLicensesDevicesAsyncStartCmd())
 	clipkg.AddCommandAt(c, []string{"licenses-async"}, newLicenseLicensesAsyncStartCmd())
 	clipkg.AddCommandAt(c, nil, newLicenseAttributesCmd())
 	clipkg.AddCommandAt(c, nil, newLicenseEntitlementsCmd())
@@ -44,8 +44,8 @@ func NewCmd() *cobra.Command {
 	return c
 }
 
-// newLicenseConsumptionAsyncStartCmd — POST /fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async (operationId: Fnms_License_consumption_async)
-func newLicenseConsumptionAsyncStartCmd() *cobra.Command {
+// newLicenseLicensesConsumptionAsyncStartCmd — POST /fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async (operationId: Fnms_License_consumption_async)
+func newLicenseLicensesConsumptionAsyncStartCmd() *cobra.Command {
 	var (
 		licenseID         string
 		limit             int64
@@ -56,7 +56,7 @@ func newLicenseConsumptionAsyncStartCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "start",
 		Short:       "Initiate an async license consumption extraction",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license consumption-async start --org-id ORG_ID --license-id LICENSE_ID\n  flexera-cli fnms license consumption-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses consumption-async start --org-id ORG_ID --license-id LICENSE_ID\n  flexera-cli fnms license licenses consumption-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run",
 		Annotations: map[string]string{"flexera.operationId": "Fnms_License_consumption_async", "flexera.output": "structured", "flexera.validation": "params"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -124,8 +124,8 @@ func newLicenseConsumptionAsyncStartCmd() *cobra.Command {
 	return c
 }
 
-// newLicenseDevicesAsyncStartCmd — POST /fnms/v1/orgs/{orgId}/licenses/{licenseId}/devices-async (operationId: Fnms_License_devices_async)
-func newLicenseDevicesAsyncStartCmd() *cobra.Command {
+// newLicenseLicensesDevicesAsyncStartCmd — POST /fnms/v1/orgs/{orgId}/licenses/{licenseId}/devices-async (operationId: Fnms_License_devices_async)
+func newLicenseLicensesDevicesAsyncStartCmd() *cobra.Command {
 	var (
 		licenseID string
 		limit     int64
@@ -135,7 +135,7 @@ func newLicenseDevicesAsyncStartCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "start",
 		Short:       "Initiate an async licensed devices extraction",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license devices-async start --org-id ORG_ID --license-id LICENSE_ID\n  flexera-cli fnms license devices-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli fnms license licenses devices-async start --org-id ORG_ID --license-id LICENSE_ID\n  flexera-cli fnms license licenses devices-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run",
 		Annotations: map[string]string{"flexera.operationId": "Fnms_License_devices_async", "flexera.output": "structured", "flexera.validation": "params"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

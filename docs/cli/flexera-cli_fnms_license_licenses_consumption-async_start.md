@@ -1,4 +1,4 @@
-## flexera-cli fnms license consumption-async start
+## flexera-cli fnms license licenses consumption-async start
 
 Initiate an async license consumption extraction
 
@@ -21,15 +21,15 @@ If an identical extraction for the same organization, license and limit is alrea
 * Start an extraction with 5000 records per page: POST /fnms/v1/orgs/12345/licenses/794ca625-4230-4c8d-9bfc-3849d9d89857/consumption-async?limit=5000
 
 ```
-flexera-cli fnms license consumption-async start [flags]
+flexera-cli fnms license licenses consumption-async start [flags]
 ```
 
 ### Examples
 
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
-  flexera-cli fnms license consumption-async start --org-id ORG_ID --license-id LICENSE_ID
-  flexera-cli fnms license consumption-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run
+  flexera-cli fnms license licenses consumption-async start --org-id ORG_ID --license-id LICENSE_ID
+  flexera-cli fnms license licenses consumption-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run
 ```
 
 ### Options
@@ -66,5 +66,5 @@ Illustrative only: replace uppercase tokens; provide your own request.json for b
 
 ### SEE ALSO
 
-* [flexera-cli fnms license consumption-async](flexera-cli_fnms_license_consumption-async.md)	 - consumption-async operations
+* [flexera-cli fnms license licenses consumption-async](flexera-cli_fnms_license_licenses_consumption-async.md)	 - consumption-async operations
 

@@ -2625,6 +2625,7 @@
     "command": [
       "fnms",
       "license",
+      "licenses",
       "consumption-async",
       "start"
     ],
@@ -2667,6 +2668,7 @@
     "command": [
       "fnms",
       "license",
+      "licenses",
       "devices-async",
       "start"
     ],

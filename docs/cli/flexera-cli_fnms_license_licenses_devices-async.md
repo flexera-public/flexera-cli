@@ -33,5 +33,6 @@ devices-async operations
 
 * [flexera-cli fnms license licenses](flexera-cli_fnms_license_licenses.md)	 - licenses operations
 * [flexera-cli fnms license licenses devices-async retrieve](flexera-cli_fnms_license_licenses_devices-async_retrieve.md)	 - Retrieve async licensed devices extraction results
+* [flexera-cli fnms license licenses devices-async start](flexera-cli_fnms_license_licenses_devices-async_start.md)	 - Initiate an async licensed devices extraction
 * [flexera-cli fnms license licenses devices-async status](flexera-cli_fnms_license_licenses_devices-async_status.md)	 - Get async licensed devices extraction status
 

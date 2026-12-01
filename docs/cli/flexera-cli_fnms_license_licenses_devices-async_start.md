@@ -1,4 +1,4 @@
-## flexera-cli fnms license devices-async start
+## flexera-cli fnms license licenses devices-async start
 
 Initiate an async licensed devices extraction
 
@@ -17,15 +17,15 @@ If an identical extraction is already running, the API returns 409 Conflict with
 * **Step 3:** Use the retrieveUrl from the completed status response to fetch results. Specify view=index or view=extended on retrieval and use the page parameter for subsequent pages.
 
 ```
-flexera-cli fnms license devices-async start [flags]
+flexera-cli fnms license licenses devices-async start [flags]
 ```
 
 ### Examples
 
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
-  flexera-cli fnms license devices-async start --org-id ORG_ID --license-id LICENSE_ID
-  flexera-cli fnms license devices-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run
+  flexera-cli fnms license licenses devices-async start --org-id ORG_ID --license-id LICENSE_ID
+  flexera-cli fnms license licenses devices-async start --org-id ORG_ID --license-id LICENSE_ID --dry-run
 ```
 
 ### Options
@@ -61,5 +61,5 @@ Illustrative only: replace uppercase tokens; provide your own request.json for b
 
 ### SEE ALSO
 
-* [flexera-cli fnms license devices-async](flexera-cli_fnms_license_devices-async.md)	 - devices-async operations
+* [flexera-cli fnms license licenses devices-async](flexera-cli_fnms_license_licenses_devices-async.md)	 - devices-async operations
 

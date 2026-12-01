@@ -41,7 +41,14 @@ make completions docs                # shell scripts + command reference
 make update-unified-openapi           # pin upstream main
 make update-unified-openapi REF=<branch>
 make all                             # update dependencies/spec, then generate
+make verify-generated                # CI drift check; needs a clean tree
 ```
+
+Commit every file regeneration changes or creates, together with the change
+that caused it. `make verify-generated` (run by CI) regenerates everything and
+fails if anything differs from HEAD. It refuses to run on a dirty tree, so
+commit or stash first; this also applies to `act -j test`, which copies the
+working tree, uncommitted changes included.
 
 Spec updates record repository, commit, and SHA-256 for an immutable snapshot in `unified-openapi/PIN`.
 `make all` updates dependencies/spec; it is not validation. `cmd/gencli` generates commands;
