@@ -45,6 +45,10 @@ var commandOverrides = map[string][]string{
 	// Every device op shares devices/delete/, which would otherwise be dropped.
 	"Vis_Device_estimateDelete": {"delete", "estimate"},
 	"Vis_Device_delete":         {"delete", "submit"},
+	// Starting an extraction shares a path prefix with its status and results.
+	"Fnms_License_consumption_async": {"consumption-async", "start"},
+	"Fnms_License_devices_async":     {"devices-async", "start"},
+	"Fnms_License_licenses_async":    {"licenses-async", "start"},
 
 	// Semantic verbs for operations whose derived CRUD name misdescribes them.
 	// PATCH .../bill-months reprocesses bills; PATCH .../invitations/{id}
@@ -296,21 +300,22 @@ var destructiveWords = []string{"delete", "revoke", "deactivate", "remove", "pur
 
 func checkCommandPaths(ops []operation, paths [][]string) error {
 	owner := map[string]int{}
-	groups := map[string]bool{}
+	groups := map[string][]int{}
 	for i, p := range paths {
 		key := strings.Join(p, " ")
 		if isDestructive(ops[i]) && !containsAny(key, destructiveWords) {
-			return fmt.Errorf("destructive operation %s (%s %s) maps to command %q, which does not say so; add a commandOverrides entry",
+			return fmt.Errorf("destructive operation %s (%s %s) maps to command %q, which does not say so; add an appropriate commandOverrides entry in cmd/gencli/naming.go",
 				ops[i].OperationID, strings.ToUpper(ops[i].Method), ops[i].Path, key)
 		}
 		if j, dup := owner[key]; dup {
-			return fmt.Errorf("operations %s (%s %s) and %s (%s %s) both map to command %q; add a commandOverrides entry",
+			return fmt.Errorf("operations %s (%s %s) and %s (%s %s) both map to command %q; add a unique commandOverrides entry in cmd/gencli/naming.go for either operation",
 				ops[j].OperationID, strings.ToUpper(ops[j].Method), ops[j].Path,
 				ops[i].OperationID, strings.ToUpper(ops[i].Method), ops[i].Path, key)
 		}
 		owner[key] = i
 		for n := 1; n < len(p); n++ {
-			groups[strings.Join(p[:n], " ")] = true
+			group := strings.Join(p[:n], " ")
+			groups[group] = append(groups[group], i)
 		}
 	}
 	names := make([]string, 0, len(owner))
@@ -319,9 +324,18 @@ func checkCommandPaths(ops []operation, paths [][]string) error {
 	}
 	sort.Strings(names)
 	for _, key := range names {
-		if groups[key] {
+		if descendants := groups[key]; len(descendants) > 0 {
 			o := ops[owner[key]]
-			return fmt.Errorf("command %q (%s) is also a command group; add a commandOverrides entry", key, o.OperationID)
+			details := make([]string, 0, len(descendants))
+			for _, i := range descendants {
+				child := ops[i]
+				details = append(details, fmt.Sprintf("%q: %s (%s %s)", strings.Join(paths[i], " "), child.OperationID, strings.ToUpper(child.Method), child.Path))
+			}
+			sort.Strings(details)
+			example := append(append([]string(nil), paths[owner[key]]...), "<action>")
+			return fmt.Errorf("command %q: %s (%s %s) is also a command group for:\n  %s\n"+
+				"Choose a descriptive, non-conflicting leaf and add an entry to commandOverrides in cmd/gencli/naming.go, for example:\n  %q: %#v, (replace <action>)",
+				key, o.OperationID, strings.ToUpper(o.Method), o.Path, strings.Join(details, "\n  "), o.OperationID, example)
 		}
 	}
 	aliasOwner := map[string]string{}
@@ -330,7 +344,7 @@ func checkCommandPaths(ops []operation, paths [][]string) error {
 			key := strings.Join(append(append([]string(nil), p[:len(p)-1]...), alias), " ")
 			_, isCommand := owner[key]
 			other, isAlias := aliasOwner[key]
-			if isCommand || groups[key] || isAlias {
+			if isCommand || len(groups[key]) > 0 || isAlias {
 				return fmt.Errorf("alias %q of %s collides with an existing command, group or alias %s", key, ops[i].OperationID, other)
 			}
 			aliasOwner[key] = ops[i].OperationID

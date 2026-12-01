@@ -100,6 +100,45 @@ func TestCommandPathsRejectAmbiguity(t *testing.T) {
 	}
 }
 
+func TestLeafGroupCollisionDiagnostic(t *testing.T) {
+	ops := []operation{
+		{OperationID: "Start", Method: "post", Path: "/jobs"},
+		{OperationID: "Status", Method: "get", Path: "/jobs/{id}/status"},
+		{OperationID: "Retrieve", Method: "get", Path: "/jobs/{id}/retrieve"},
+	}
+	paths := [][]string{{"jobs"}, {"jobs", "status"}, {"jobs", "retrieve"}}
+	err := checkCommandPaths(ops, paths)
+	if err == nil {
+		t.Fatal("expected leaf/group collision")
+	}
+	for _, want := range []string{
+		`command "jobs": Start (POST /jobs) is also a command group`,
+		`"jobs status": Status (GET /jobs/{id}/status)`,
+		`"jobs retrieve": Retrieve (GET /jobs/{id}/retrieve)`,
+		`cmd/gencli/naming.go`,
+		`"Start": []string{"jobs", "<action>"}`,
+		`replace <action>`,
+	} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("diagnostic missing %q:\n%v", want, err)
+		}
+	}
+}
+
+func TestLicenseConsumptionAsyncStartOverride(t *testing.T) {
+	ops := []operation{
+		{OperationID: "Other", Method: "get", Action: "get", Path: "/fnms/v1/orgs/{orgId}/other/{id}"},
+		{OperationID: "Fnms_License_consumption_async", Method: "post", Action: "action", Path: "/fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async"},
+		{OperationID: "Fnms_License_consumption_async_status", Method: "get", Action: "get", Path: "/fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async/{jobId}/status"},
+		{OperationID: "Fnms_License_consumption_async_retrieve", Method: "get", Action: "list", Path: "/fnms/v1/orgs/{orgId}/licenses/{licenseId}/consumption-async/{jobId}/retrieve"},
+	}
+	assertNames(t, namesFor(t, "license", ops), map[string]string{
+		"Fnms_License_consumption_async":          "licenses consumption-async start",
+		"Fnms_License_consumption_async_status":   "licenses consumption-async status",
+		"Fnms_License_consumption_async_retrieve": "licenses consumption-async retrieve",
+	})
+}
+
 func TestCommandPathsRejectHiddenDestructiveOps(t *testing.T) {
 	ops := []operation{
 		{OperationID: "Estimate", Method: "post", Action: "get", Path: "/v1/devices/delete/estimate"},
