@@ -46,8 +46,8 @@ var commandOverrides = map[string][]string{
 	"Vis_Device_estimateDelete": {"delete", "estimate"},
 	"Vis_Device_delete":         {"delete", "submit"},
 	// Starting an extraction shares a path prefix with its status and results.
-	"Fnms_License_consumption_async": {"consumption-async", "start"},
-	"Fnms_License_devices_async":     {"devices-async", "start"},
+	"Fnms_License_consumption_async": {"licenses", "consumption-async", "start"},
+	"Fnms_License_devices_async":     {"licenses", "devices-async", "start"},
 	"Fnms_License_licenses_async":    {"licenses-async", "start"},
 
 	// Semantic verbs for operations whose derived CRUD name misdescribes them.
