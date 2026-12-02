@@ -8,7 +8,7 @@ go 1.27.3
 
 require (
 	github.com/charmbracelet/huh v1.0.1
-	github.com/flexera-public/unified-go-client v0.0.0-20261202211744-5bc409bba5f6
+	github.com/flexera-public/unified-go-client v0.0.0-20261202221245-7fe5c2dd4723
 	github.com/getkin/kin-openapi v0.153.0
 	github.com/google/uuid v1.6.0
 	github.com/itchyny/gojq v0.12.20
