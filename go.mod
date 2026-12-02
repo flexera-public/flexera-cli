@@ -8,7 +8,7 @@ go 1.27.3
 
 require (
 	github.com/charmbracelet/huh v1.0.1
-	github.com/flexera-public/unified-go-client v0.0.0-20261201165739-c8fb5a5568c5
+	github.com/flexera-public/unified-go-client v0.0.0-20261202211744-5bc409bba5f6
 	github.com/getkin/kin-openapi v0.153.0
 	github.com/google/uuid v1.6.0
 	github.com/itchyny/gojq v0.12.20
@@ -56,7 +56,7 @@ require (
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
-	github.com/spf13/afero v1.15.0 // indirect
+	github.com/spf13/afero v1.16.1 // indirect
 	github.com/spf13/cast v1.10.0 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
