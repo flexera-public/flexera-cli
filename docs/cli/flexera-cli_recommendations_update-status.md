@@ -21,6 +21,8 @@ flexera-cli recommendations update-status [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli recommendations update-status --org-id ORG_ID --body @request.json
   flexera-cli recommendations update-status --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli recommendations update-status --org-id ORG_ID --id ID --status STATUS --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema recommendations update-status --example > request.json
 ```

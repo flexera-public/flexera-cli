@@ -17,6 +17,8 @@ flexera-cli risk compliance trend [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli risk compliance trend --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli risk compliance trend --org-id ORG_ID --accounts ACCOUNTS --days DAYS --providers PROVIDERS --regions REGIONS --services SERVICES
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema risk compliance trend --example > request.json
 ```

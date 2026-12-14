@@ -108,6 +108,64 @@ func TestGeneratedCommandSmoke(t *testing.T) {
 	}
 }
 
+func TestServiceAccountBodyFlags(t *testing.T) {
+	var wire map[string]any
+	calls := 0
+	doer := smokeDoer(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.Method != "POST" || r.URL.Path != "/iam/v1/orgs/123/service-accounts" {
+			t.Errorf("unexpected request: %s %s", r.Method, r.URL.Path)
+		}
+		if err := json.NewDecoder(r.Body).Decode(&wire); err != nil {
+			t.Fatal(err)
+		}
+		return &http.Response{StatusCode: 201, Header: http.Header{}, Body: io.NopCloser(strings.NewReader("")), Request: r}, nil
+	})
+	args := []string{"iam", "service-account", "create", "--org-id", "123", "--name", "example", "--description", "automation"}
+	var out, stderr bytes.Buffer
+	if code := run(context.Background(), append(append([]string{}, args...), "--dry-run"), &out, &stderr, noEnv, doer); code != 0 {
+		t.Fatalf("preview: %d %s", code, stderr.String())
+	}
+	var plan struct {
+		Plan       struct{ Body map[string]any }
+		Validation struct{ Status string }
+	}
+	if err := json.Unmarshal(out.Bytes(), &plan); err != nil || plan.Validation.Status != "ok" || calls != 0 {
+		t.Fatalf("invalid preview: %s %v", out.String(), err)
+	}
+	out.Reset()
+	stderr.Reset()
+	if code := run(context.Background(), append(args, "--access-token", "fixture-token"), &out, &stderr, noEnv, doer); code != 0 || calls != 1 {
+		t.Fatalf("create: %d %s", code, stderr.String())
+	}
+	if wire["name"] != "example" || wire["description"] != "automation" || plan.Plan.Body["name"] != wire["name"] || plan.Plan.Body["description"] != wire["description"] {
+		t.Fatalf("preview and wire differ: %v / %v", plan.Plan.Body, wire)
+	}
+	out.Reset()
+	stderr.Reset()
+	if code := run(context.Background(), []string{"iam", "service-account", "create", "--org-id", "123", "--description", "only", "--dry-run"}, &out, &stderr, noEnv, doer); code != 2 || calls != 1 {
+		t.Fatalf("missing name: %d %s", code, stderr.String())
+	}
+}
+
+func TestPrimitiveArrayBodyFlags(t *testing.T) {
+	var out, stderr bytes.Buffer
+	args := []string{"finops-billing", "billing", "plans", "create", "--org-id", "123", "--name", "example", "--customer-ids", "1,2", "--customer-ids", "3", "--dry-run"}
+	if code := run(context.Background(), args, &out, &stderr, noEnv, &http.Client{}); code != 0 {
+		t.Fatalf("preview: %d %s", code, stderr.String())
+	}
+	var plan struct {
+		Plan struct {
+			Body struct {
+				CustomerIDs []int64 `json:"customerIds"`
+			}
+		}
+	}
+	if err := json.Unmarshal(out.Bytes(), &plan); err != nil || len(plan.Plan.Body.CustomerIDs) != 3 || plan.Plan.Body.CustomerIDs[0] != 1 || plan.Plan.Body.CustomerIDs[2] != 3 {
+		t.Fatalf("unexpected preview: %s (%v)", out.String(), err)
+	}
+}
+
 func TestGeneratedTypedTableSmoke(t *testing.T) {
 	doer := smokeDoer(func(r *http.Request) (*http.Response, error) {
 		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": []string{"application/json"}}, Body: io.NopCloser(strings.NewReader(`{"values":[{"id":"b-1","name":"Table Budget"}]}`)), Request: r}, nil

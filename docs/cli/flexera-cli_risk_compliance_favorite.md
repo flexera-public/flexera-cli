@@ -18,6 +18,8 @@ flexera-cli risk compliance favorite [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli risk compliance favorite --org-id ORG_ID --body @request.json
   flexera-cli risk compliance favorite --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli risk compliance favorite --org-id ORG_ID --compliance-standard COMPLIANCE_STANDARD --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema risk compliance favorite --example > request.json
 ```

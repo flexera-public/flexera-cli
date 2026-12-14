@@ -18,6 +18,8 @@ flexera-cli policy published-template create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli policy published-template create --org-id ORG_ID --body @request.json
   flexera-cli policy published-template create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli policy published-template create --org-id ORG_ID --template-ref TEMPLATE_REF --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema policy published-template create --example > request.json
 ```

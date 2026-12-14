@@ -59,6 +59,7 @@ func NewCmd() *cobra.Command {
 func newBillingPlansCreateCmd() *cobra.Command {
 	var (
 		bodyRaw      string
+		fCustomerIDs []int64
 		fDescription string
 		fName        string
 		dryRun       bool
@@ -68,7 +69,7 @@ func newBillingPlansCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an adjustment plan",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing plans create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing plans create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing plans create --org-id ORG_ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_createPlan", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -87,6 +88,9 @@ func newBillingPlansCreateCmd() *cobra.Command {
 				return err
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-ids") {
+				fields["customerIds"] = fCustomerIDs
+			}
 			if cmd.Flags().Changed("description") {
 				fields["description"] = fDescription
 			}
@@ -164,6 +168,7 @@ func newBillingPlansCreateCmd() *cobra.Command {
 			}
 		},
 	}
+	c.Flags().Int64SliceVar(&fCustomerIDs, "customer-ids", nil, "customerIds (body)")
 	c.Flags().StringVar(&fDescription, "description", "", "description (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
@@ -190,7 +195,7 @@ func newBillingPlansRulesCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an adjustment plan rule",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans rules create --org-id ORG_ID --plan-id PLAN_ID --body @request.json\n  flexera-cli finops-billing billing plans rules create --org-id ORG_ID --plan-id PLAN_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans rules create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans rules create --org-id ORG_ID --plan-id PLAN_ID --body @request.json\n  flexera-cli finops-billing billing plans rules create --org-id ORG_ID --plan-id PLAN_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing plans rules create --org-id ORG_ID --plan-id PLAN_ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans rules create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_createRule", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -318,20 +323,21 @@ func newBillingPlansRulesCreateCmd() *cobra.Command {
 // newBillingPostPlanRulesCreateCmd — POST /finops-billing/v1/orgs/{orgId}/adjustment/post-plan-rules (operationId: FinopsBilling_Billing_createPostAdjustment)
 func newBillingPostPlanRulesCreateCmd() *cobra.Command {
 	var (
-		bodyRaw     string
-		fEnabled    bool
-		fEndAfter   string
-		fName       string
-		fStartOn    string
-		fType       string
-		dryRun      bool
-		yes         bool
-		interactive bool
+		bodyRaw      string
+		fCustomerIDs []int64
+		fEnabled     bool
+		fEndAfter    string
+		fName        string
+		fStartOn     string
+		fType        string
+		dryRun       bool
+		yes          bool
+		interactive  bool
 	)
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an adjustment rule that runs after all plans",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing post-plan-rules create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing post-plan-rules create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_createPostAdjustment", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -350,6 +356,9 @@ func newBillingPostPlanRulesCreateCmd() *cobra.Command {
 				return err
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-ids") {
+				fields["customerIds"] = fCustomerIDs
+			}
 			if cmd.Flags().Changed("enabled") {
 				fields["enabled"] = fEnabled
 			}
@@ -436,6 +445,7 @@ func newBillingPostPlanRulesCreateCmd() *cobra.Command {
 			}
 		},
 	}
+	c.Flags().Int64SliceVar(&fCustomerIDs, "customer-ids", nil, "customerIds (body)")
 	c.Flags().BoolVar(&fEnabled, "enabled", false, "enabled (body)")
 	c.Flags().StringVar(&fEndAfter, "end-after", "", "endAfter (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
@@ -451,20 +461,21 @@ func newBillingPostPlanRulesCreateCmd() *cobra.Command {
 // newBillingPrePlanRulesCreateCmd — POST /finops-billing/v1/orgs/{orgId}/adjustment/pre-plan-rules (operationId: FinopsBilling_Billing_createPreAdjustment)
 func newBillingPrePlanRulesCreateCmd() *cobra.Command {
 	var (
-		bodyRaw     string
-		fEnabled    bool
-		fEndAfter   string
-		fName       string
-		fStartOn    string
-		fType       string
-		dryRun      bool
-		yes         bool
-		interactive bool
+		bodyRaw      string
+		fCustomerIDs []int64
+		fEnabled     bool
+		fEndAfter    string
+		fName        string
+		fStartOn     string
+		fType        string
+		dryRun       bool
+		yes          bool
+		interactive  bool
 	)
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an adjustment rule that runs before all plans",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing pre-plan-rules create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing pre-plan-rules create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing pre-plan-rules create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing pre-plan-rules create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing pre-plan-rules create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing pre-plan-rules create --org-id ORG_ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing pre-plan-rules create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_createPreAdjustment", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -483,6 +494,9 @@ func newBillingPrePlanRulesCreateCmd() *cobra.Command {
 				return err
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-ids") {
+				fields["customerIds"] = fCustomerIDs
+			}
 			if cmd.Flags().Changed("enabled") {
 				fields["enabled"] = fEnabled
 			}
@@ -569,6 +583,7 @@ func newBillingPrePlanRulesCreateCmd() *cobra.Command {
 			}
 		},
 	}
+	c.Flags().Int64SliceVar(&fCustomerIDs, "customer-ids", nil, "customerIds (body)")
 	c.Flags().BoolVar(&fEnabled, "enabled", false, "enabled (body)")
 	c.Flags().StringVar(&fEndAfter, "end-after", "", "endAfter (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
@@ -597,7 +612,7 @@ func newBillingRulesCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an enterprise adjustment rule",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing rules create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing rules create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing rules create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing rules create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing rules create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing rules create --org-id ORG_ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing rules create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_createEnterpriseRule", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1508,6 +1523,7 @@ func newBillingPlansReplaceCmd() *cobra.Command {
 	var (
 		id           string
 		bodyRaw      string
+		fCustomerIDs []int64
 		fDescription string
 		fName        string
 		dryRun       bool
@@ -1517,7 +1533,7 @@ func newBillingPlansReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Overwrite an adjustment plan",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing plans replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing plans replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing plans replace --org-id ORG_ID --id ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_replacePlan", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1544,6 +1560,9 @@ func newBillingPlansReplaceCmd() *cobra.Command {
 			}
 			params := flexera.FinopsBillingBillingReplacePlanParams{}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-ids") {
+				fields["customerIds"] = fCustomerIDs
+			}
 			if cmd.Flags().Changed("description") {
 				fields["description"] = fDescription
 			}
@@ -1613,6 +1632,7 @@ func newBillingPlansReplaceCmd() *cobra.Command {
 		},
 	}
 	c.Flags().StringVar(&id, "id", "", "id (path, required)")
+	c.Flags().Int64SliceVar(&fCustomerIDs, "customer-ids", nil, "customerIds (body)")
 	c.Flags().StringVar(&fDescription, "description", "", "description (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
@@ -1640,7 +1660,7 @@ func newBillingPlansRulesReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Overwrite an adjustment plan rule",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans rules replace --org-id ORG_ID --plan-id PLAN_ID --id ID --body @request.json\n  flexera-cli finops-billing billing plans rules replace --org-id ORG_ID --plan-id PLAN_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans rules replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing plans rules replace --org-id ORG_ID --plan-id PLAN_ID --id ID --body @request.json\n  flexera-cli finops-billing billing plans rules replace --org-id ORG_ID --plan-id PLAN_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing plans rules replace --org-id ORG_ID --plan-id PLAN_ID --id ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing plans rules replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_replaceRule", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1768,21 +1788,22 @@ func newBillingPlansRulesReplaceCmd() *cobra.Command {
 // newBillingPostPlanRulesReplaceCmd — PUT /finops-billing/v1/orgs/{orgId}/adjustment/post-plan-rules/{id} (operationId: FinopsBilling_Billing_replacePostAdjustment)
 func newBillingPostPlanRulesReplaceCmd() *cobra.Command {
 	var (
-		id          string
-		bodyRaw     string
-		fEnabled    bool
-		fEndAfter   string
-		fName       string
-		fStartOn    string
-		fType       string
-		dryRun      bool
-		yes         bool
-		interactive bool
+		id           string
+		bodyRaw      string
+		fCustomerIDs []int64
+		fEnabled     bool
+		fEndAfter    string
+		fName        string
+		fStartOn     string
+		fType        string
+		dryRun       bool
+		yes          bool
+		interactive  bool
 	)
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Overwrite an adjustment rule that runs after all plans",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing post-plan-rules replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing post-plan-rules replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing post-plan-rules replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing post-plan-rules replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing post-plan-rules replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing post-plan-rules replace --org-id ORG_ID --id ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing post-plan-rules replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_replacePostAdjustment", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1809,6 +1830,9 @@ func newBillingPostPlanRulesReplaceCmd() *cobra.Command {
 			}
 			params := flexera.FinopsBillingBillingReplacePostAdjustmentParams{}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-ids") {
+				fields["customerIds"] = fCustomerIDs
+			}
 			if cmd.Flags().Changed("enabled") {
 				fields["enabled"] = fEnabled
 			}
@@ -1887,6 +1911,7 @@ func newBillingPostPlanRulesReplaceCmd() *cobra.Command {
 		},
 	}
 	c.Flags().StringVar(&id, "id", "", "id (path, required)")
+	c.Flags().Int64SliceVar(&fCustomerIDs, "customer-ids", nil, "customerIds (body)")
 	c.Flags().BoolVar(&fEnabled, "enabled", false, "enabled (body)")
 	c.Flags().StringVar(&fEndAfter, "end-after", "", "endAfter (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
@@ -1902,21 +1927,22 @@ func newBillingPostPlanRulesReplaceCmd() *cobra.Command {
 // newBillingPrePlanRulesReplaceCmd — PUT /finops-billing/v1/orgs/{orgId}/adjustment/pre-plan-rules/{id} (operationId: FinopsBilling_Billing_replacePreAdjustment)
 func newBillingPrePlanRulesReplaceCmd() *cobra.Command {
 	var (
-		id          string
-		bodyRaw     string
-		fEnabled    bool
-		fEndAfter   string
-		fName       string
-		fStartOn    string
-		fType       string
-		dryRun      bool
-		yes         bool
-		interactive bool
+		id           string
+		bodyRaw      string
+		fCustomerIDs []int64
+		fEnabled     bool
+		fEndAfter    string
+		fName        string
+		fStartOn     string
+		fType        string
+		dryRun       bool
+		yes          bool
+		interactive  bool
 	)
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Overwrite an adjustment rule that runs before all plans",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing pre-plan-rules replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing pre-plan-rules replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing pre-plan-rules replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing pre-plan-rules replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing pre-plan-rules replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing pre-plan-rules replace --org-id ORG_ID --id ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing pre-plan-rules replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_replacePreAdjustment", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1943,6 +1969,9 @@ func newBillingPrePlanRulesReplaceCmd() *cobra.Command {
 			}
 			params := flexera.FinopsBillingBillingReplacePreAdjustmentParams{}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-ids") {
+				fields["customerIds"] = fCustomerIDs
+			}
 			if cmd.Flags().Changed("enabled") {
 				fields["enabled"] = fEnabled
 			}
@@ -2021,6 +2050,7 @@ func newBillingPrePlanRulesReplaceCmd() *cobra.Command {
 		},
 	}
 	c.Flags().StringVar(&id, "id", "", "id (path, required)")
+	c.Flags().Int64SliceVar(&fCustomerIDs, "customer-ids", nil, "customerIds (body)")
 	c.Flags().BoolVar(&fEnabled, "enabled", false, "enabled (body)")
 	c.Flags().StringVar(&fEndAfter, "end-after", "", "endAfter (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
@@ -2150,7 +2180,7 @@ func newBillingRulesReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Overwrite an enterprise adjustment rule",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing rules replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing rules replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing rules replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing rules replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing rules replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing rules replace --org-id ORG_ID --id ID --enabled=true --name NAME --type TYPE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing rules replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_replaceEnterpriseRule", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

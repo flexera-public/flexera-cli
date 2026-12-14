@@ -16,6 +16,8 @@ flexera-cli iam contracts set-activation [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli iam contracts set-activation --org-id ORG_ID --id ID --body @request.json
   flexera-cli iam contracts set-activation --org-id ORG_ID --id ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli iam contracts set-activation --org-id ORG_ID --id ID --enable=true --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema iam contracts set-activation --example > request.json
 ```

@@ -18,6 +18,8 @@ flexera-cli credential oracle-credential replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli credential oracle-credential replace --org-id ORG_ID --id ID --body @request.json
   flexera-cli credential oracle-credential replace --org-id ORG_ID --id ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli credential oracle-credential replace --org-id ORG_ID --id ID --fingerprint FINGERPRINT --name NAME --private-key PRIVATE_KEY --tenancy-ocid TENANCY_OCID --user-ocid USER_OCID --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema credential oracle-credential replace --example > request.json
 ```

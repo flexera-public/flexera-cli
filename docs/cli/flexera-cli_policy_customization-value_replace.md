@@ -18,6 +18,8 @@ flexera-cli policy customization-value replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --body @request.json
   flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --value VALUE --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema policy customization-value replace --example > request.json
 ```

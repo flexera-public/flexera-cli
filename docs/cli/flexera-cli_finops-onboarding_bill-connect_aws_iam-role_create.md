@@ -22,6 +22,8 @@ flexera-cli finops-onboarding bill-connect aws iam-role create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --body @request.json
   flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --bill-account-id BILL_ACCOUNT_ID --bucket-name BUCKET_NAME --bucket-path BUCKET_PATH --sts-role-arn STS_ROLE_ARN --sts-role-session-name STS_ROLE_SESSION_NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-onboarding bill-connect aws iam-role create --example > request.json
 ```

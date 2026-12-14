@@ -46,7 +46,7 @@ func newQueryExecuteCmd() *cobra.Command {
 		Use:         "execute",
 		Aliases:     []string{"get-all"},
 		Short:       "Execute a query on the delta export data",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli it-visibility query execute --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema it-visibility query execute --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli it-visibility query execute --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli it-visibility query execute --org-id ORG_ID --query-name QUERY_NAME\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema it-visibility query execute --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Vis_Query_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

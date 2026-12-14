@@ -108,7 +108,7 @@ func newGraphqlTableSchemaCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "table-schema",
 		Short:       "tableSchema graphql",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli graphql table-schema --org-id ORG_ID --body @request.json\n  flexera-cli graphql table-schema --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema graphql table-schema --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli graphql table-schema --org-id ORG_ID --body @request.json\n  flexera-cli graphql table-schema --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli graphql table-schema --org-id ORG_ID --query QUERY --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema graphql table-schema --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Graphql_graphql_tableSchema", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

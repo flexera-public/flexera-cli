@@ -204,7 +204,7 @@ func newCustomizationValueReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Creates or updates a customization value",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --body @request.json\n  flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy customization-value replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --body @request.json\n  flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli policy customization-value replace --org-id ORG_ID --customization-type-id CUSTOMIZATION_TYPE_ID --value VALUE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy customization-value replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Policy_Customization_Value_upsert", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

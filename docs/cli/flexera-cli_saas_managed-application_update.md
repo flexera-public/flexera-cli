@@ -18,6 +18,8 @@ flexera-cli saas managed-application update [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --body @request.json
   flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --is-active=true --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema saas managed-application update --example > request.json
 ```

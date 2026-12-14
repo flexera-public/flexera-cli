@@ -17,6 +17,8 @@ flexera-cli risk misconfiguration-ui failed-asset [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli risk misconfiguration-ui failed-asset --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli risk misconfiguration-ui failed-asset --org-id ORG_ID --accounts ACCOUNTS --rule-name RULE_NAME
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema risk misconfiguration-ui failed-asset --example > request.json
 ```

@@ -53,7 +53,7 @@ func newBillConnectAzureCSPCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an Azure CSP bill connect",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect azure-csp create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect azure-csp create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect azure-csp create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect azure-csp create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect azure-csp create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-onboarding bill-connect azure-csp create --org-id ORG_ID --body-client-id BODY_CLIENT_ID --body-client-secret BODY_CLIENT_SECRET --tenant-id TENANT_ID --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect azure-csp create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsOnboarding_Bill_Connect_Azure_CSP_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

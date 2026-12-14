@@ -74,7 +74,7 @@ func newLicenseCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create license",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license create --org-id ORG_ID --body @request.json\n  flexera-cli saas license create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license create --org-id ORG_ID --body @request.json\n  flexera-cli saas license create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas license create --org-id ORG_ID --managed-app-id MANAGED_APP_ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_License_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -201,7 +201,7 @@ func newLicenseFeesCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create license agreement fee",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --body @request.json\n  flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license fees create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --body @request.json\n  flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --currency CURRENCY --effective-at EFFECTIVE_AT --frequency-type FREQUENCY_TYPE --miscellaneous-fees MISCELLANEOUS_FEES --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license fees create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_License_fee_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -339,7 +339,7 @@ func newLicenseNotesCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create note",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license notes create --org-id ORG_ID --license-id LICENSE_ID --body @request.json\n  flexera-cli saas license notes create --org-id ORG_ID --license-id LICENSE_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license notes create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license notes create --org-id ORG_ID --license-id LICENSE_ID --body @request.json\n  flexera-cli saas license notes create --org-id ORG_ID --license-id LICENSE_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas license notes create --org-id ORG_ID --license-id LICENSE_ID --details DETAILS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license notes create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_License_note_create", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1998,7 +1998,7 @@ func newLicenseNotesReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Update note",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license notes replace --org-id ORG_ID --license-id LICENSE_ID --id ID --body @request.json\n  flexera-cli saas license notes replace --org-id ORG_ID --license-id LICENSE_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license notes replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas license notes replace --org-id ORG_ID --license-id LICENSE_ID --id ID --body @request.json\n  flexera-cli saas license notes replace --org-id ORG_ID --license-id LICENSE_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas license notes replace --org-id ORG_ID --license-id LICENSE_ID --id ID --details DETAILS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas license notes replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_License_note_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

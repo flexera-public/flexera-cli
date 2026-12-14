@@ -45,6 +45,7 @@ func newPolicyAggregateCreateCmd() *cobra.Command {
 		fDryRun        bool
 		fLogLevel      string
 		fName          string
+		fProjectIDs    []int64
 		fSeverity      string
 		fSkipApprovals bool
 		fTemplateRef   string
@@ -55,7 +56,7 @@ func newPolicyAggregateCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a policy aggregate",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy policy-aggregate create --org-id ORG_ID --body @request.json\n  flexera-cli policy policy-aggregate create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy policy-aggregate create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy policy-aggregate create --org-id ORG_ID --body @request.json\n  flexera-cli policy policy-aggregate create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli policy policy-aggregate create --org-id ORG_ID --name NAME --template-ref TEMPLATE_REF --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy policy-aggregate create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Policy_Policy_Aggregate_create", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -88,6 +89,9 @@ func newPolicyAggregateCreateCmd() *cobra.Command {
 			}
 			if cmd.Flags().Changed("name") {
 				fields["name"] = fName
+			}
+			if cmd.Flags().Changed("project-ids") {
+				fields["projectIds"] = fProjectIDs
 			}
 			if cmd.Flags().Changed("severity") {
 				fields["severity"] = fSeverity
@@ -165,6 +169,7 @@ func newPolicyAggregateCreateCmd() *cobra.Command {
 	c.Flags().BoolVar(&fDryRun, "body-dry-run", false, "dryRun (body)")
 	c.Flags().StringVar(&fLogLevel, "log-level", "", "logLevel (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
+	c.Flags().Int64SliceVar(&fProjectIDs, "project-ids", nil, "projectIds (body)")
 	c.Flags().StringVar(&fSeverity, "severity", "", "severity (body)")
 	c.Flags().BoolVar(&fSkipApprovals, "skip-approvals", false, "skipApprovals (body)")
 	c.Flags().StringVar(&fTemplateRef, "template-ref", "", "templateRef (body)")
@@ -378,6 +383,7 @@ func newPolicyAggregateUpdateCmd() *cobra.Command {
 		fDryRun           bool
 		fLogLevel         string
 		fName             string
+		fProjectIDs       []int64
 		fSeverity         string
 		fSkipApprovals    bool
 		dryRun            bool
@@ -420,6 +426,9 @@ func newPolicyAggregateUpdateCmd() *cobra.Command {
 			}
 			if cmd.Flags().Changed("name") {
 				fields["name"] = fName
+			}
+			if cmd.Flags().Changed("project-ids") {
+				fields["projectIds"] = fProjectIDs
 			}
 			if cmd.Flags().Changed("severity") {
 				fields["severity"] = fSeverity
@@ -494,6 +503,7 @@ func newPolicyAggregateUpdateCmd() *cobra.Command {
 	c.Flags().BoolVar(&fDryRun, "body-dry-run", false, "dryRun (body)")
 	c.Flags().StringVar(&fLogLevel, "log-level", "", "logLevel (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
+	c.Flags().Int64SliceVar(&fProjectIDs, "project-ids", nil, "projectIds (body)")
 	c.Flags().StringVar(&fSeverity, "severity", "", "severity (body)")
 	c.Flags().BoolVar(&fSkipApprovals, "skip-approvals", false, "skipApprovals (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")

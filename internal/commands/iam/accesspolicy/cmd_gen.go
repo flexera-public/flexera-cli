@@ -40,17 +40,19 @@ func NewCmd() *cobra.Command {
 // newAccessPolicyCreateCmd — POST /iam/v1/orgs/{orgId}/access-policies (operationId: Iam_Access_Policy_create)
 func newAccessPolicyCreateCmd() *cobra.Command {
 	var (
-		bodyRaw      string
-		fDescription string
-		fName        string
-		dryRun       bool
-		yes          bool
-		interactive  bool
+		bodyRaw         string
+		fCustomerOrgIDs []int64
+		fDescription    string
+		fGroupIDs       []int64
+		fName           string
+		dryRun          bool
+		yes             bool
+		interactive     bool
 	)
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a new access policy",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam access-policy create --org-id ORG_ID --body @request.json\n  flexera-cli iam access-policy create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam access-policy create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam access-policy create --org-id ORG_ID --body @request.json\n  flexera-cli iam access-policy create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam access-policy create --org-id ORG_ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam access-policy create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_Access_Policy_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -69,8 +71,14 @@ func newAccessPolicyCreateCmd() *cobra.Command {
 				return err
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-org-ids") {
+				fields["customerOrgIds"] = fCustomerOrgIDs
+			}
 			if cmd.Flags().Changed("description") {
 				fields["description"] = fDescription
+			}
+			if cmd.Flags().Changed("group-ids") {
+				fields["groupIds"] = fGroupIDs
 			}
 			if cmd.Flags().Changed("name") {
 				fields["name"] = fName
@@ -146,7 +154,9 @@ func newAccessPolicyCreateCmd() *cobra.Command {
 			}
 		},
 	}
+	c.Flags().Int64SliceVar(&fCustomerOrgIDs, "customer-org-ids", nil, "customerOrgIds (body)")
 	c.Flags().StringVar(&fDescription, "description", "", "description (body)")
+	c.Flags().Int64SliceVar(&fGroupIDs, "group-ids", nil, "groupIds (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
@@ -391,18 +401,20 @@ func newAccessPolicyListCmd() *cobra.Command {
 // newAccessPolicyReplaceCmd — PUT /iam/v1/orgs/{orgId}/access-policies/{accessPolicyId} (operationId: Iam_Access_Policy_update)
 func newAccessPolicyReplaceCmd() *cobra.Command {
 	var (
-		accessPolicyID string
-		bodyRaw        string
-		fDescription   string
-		fName          string
-		dryRun         bool
-		yes            bool
-		interactive    bool
+		accessPolicyID  string
+		bodyRaw         string
+		fCustomerOrgIDs []int64
+		fDescription    string
+		fGroupIDs       []int64
+		fName           string
+		dryRun          bool
+		yes             bool
+		interactive     bool
 	)
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Update an access policy",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam access-policy replace --org-id ORG_ID --access-policy-id ACCESS_POLICY_ID --body @request.json\n  flexera-cli iam access-policy replace --org-id ORG_ID --access-policy-id ACCESS_POLICY_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam access-policy replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam access-policy replace --org-id ORG_ID --access-policy-id ACCESS_POLICY_ID --body @request.json\n  flexera-cli iam access-policy replace --org-id ORG_ID --access-policy-id ACCESS_POLICY_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam access-policy replace --org-id ORG_ID --access-policy-id ACCESS_POLICY_ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam access-policy replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_Access_Policy_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -424,8 +436,14 @@ func newAccessPolicyReplaceCmd() *cobra.Command {
 				return fmt.Errorf("--access-policy-id is required")
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-org-ids") {
+				fields["customerOrgIds"] = fCustomerOrgIDs
+			}
 			if cmd.Flags().Changed("description") {
 				fields["description"] = fDescription
+			}
+			if cmd.Flags().Changed("group-ids") {
+				fields["groupIds"] = fGroupIDs
 			}
 			if cmd.Flags().Changed("name") {
 				fields["name"] = fName
@@ -493,7 +511,9 @@ func newAccessPolicyReplaceCmd() *cobra.Command {
 		},
 	}
 	c.Flags().StringVar(&accessPolicyID, "access-policy-id", "", "accessPolicyId (path, required)")
+	c.Flags().Int64SliceVar(&fCustomerOrgIDs, "customer-org-ids", nil, "customerOrgIds (body)")
 	c.Flags().StringVar(&fDescription, "description", "", "description (body)")
+	c.Flags().Int64SliceVar(&fGroupIDs, "group-ids", nil, "groupIds (body)")
 	c.Flags().StringVar(&fName, "name", "", "name (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")

@@ -23,6 +23,8 @@ flexera-cli finops-billing billing-orphans mappings replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --body @request.json
   flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --target-sub-account-id TARGET_SUB_ACCOUNT_ID --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-billing billing-orphans mappings replace --example > request.json
 ```

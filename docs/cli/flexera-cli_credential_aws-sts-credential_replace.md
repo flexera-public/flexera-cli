@@ -18,6 +18,8 @@ flexera-cli credential aws-sts-credential replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli credential aws-sts-credential replace --org-id ORG_ID --id ID --body @request.json
   flexera-cli credential aws-sts-credential replace --org-id ORG_ID --id ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli credential aws-sts-credential replace --org-id ORG_ID --id ID --name NAME --role-arn ROLE_ARN --role-session-name ROLE_SESSION_NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema credential aws-sts-credential replace --example > request.json
 ```

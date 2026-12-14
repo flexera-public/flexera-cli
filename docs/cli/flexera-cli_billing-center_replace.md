@@ -21,6 +21,8 @@ flexera-cli billing-center replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --body @request.json
   flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --body @request.json --dry-run
+Using body field flags:
+  flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --description DESCRIPTION --name NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema billing-center replace --example > request.json
 ```

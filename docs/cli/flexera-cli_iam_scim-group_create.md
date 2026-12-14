@@ -18,6 +18,8 @@ flexera-cli iam scim-group create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli iam scim-group create --org-id ORG_ID --body @request.json
   flexera-cli iam scim-group create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli iam scim-group create --org-id ORG_ID --display-name DISPLAY_NAME --schemas SCHEMAS --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema iam scim-group create --example > request.json
 ```

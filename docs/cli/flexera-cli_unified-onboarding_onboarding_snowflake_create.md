@@ -18,6 +18,8 @@ flexera-cli unified-onboarding onboarding snowflake create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --body @request.json
   flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --account-id ACCOUNT_ID --connector-name CONNECTOR_NAME --include-cost-and-usage INCLUDE_COST_AND_USAGE --include-dco INCLUDE_DCO --programmatic-access-token PROGRAMMATIC_ACCESS_TOKEN --role ROLE --user-name USER_NAME --warehouse-name WAREHOUSE_NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema unified-onboarding onboarding snowflake create --example > request.json
 ```

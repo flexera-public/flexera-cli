@@ -47,7 +47,7 @@ func newForecastsGetCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "get",
 		Short:       "report forecasts",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis forecasts get --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis forecasts get --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis forecasts get --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli bill-analysis forecasts get --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --dimensions DIMENSIONS --end-at END_AT --granularity GRANULARITY --lookback-period LOOKBACK_PERIOD --metric METRIC --start-at START_AT\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis forecasts get --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_forecasts_report", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

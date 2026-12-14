@@ -239,7 +239,7 @@ func newRegulatoryComplianceConformitySummaryCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "conformity-summary",
 		Short:       "Regulatory Compliance Conformity Summary",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk regulatory-compliance conformity-summary --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk regulatory-compliance conformity-summary --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk regulatory-compliance conformity-summary --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk regulatory-compliance conformity-summary --org-id ORG_ID --frameworks FRAMEWORKS\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk regulatory-compliance conformity-summary --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_conformity_summary_risk_v1_orgs_orgId_regulatory_compliance_conformity_summary_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -542,7 +542,7 @@ func newRegulatoryComplianceFailedAssetCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "failed-asset",
 		Short:       "Regulatory Compliance Failed Assets",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk regulatory-compliance failed-asset --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk regulatory-compliance failed-asset --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk regulatory-compliance failed-asset --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk regulatory-compliance failed-asset --org-id ORG_ID --rule-name RULE_NAME\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk regulatory-compliance failed-asset --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_failed_asset_risk_v1_orgs_orgId_regulatory_compliance_failed_asset_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

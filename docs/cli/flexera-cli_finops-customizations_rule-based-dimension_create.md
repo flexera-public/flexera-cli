@@ -18,6 +18,8 @@ flexera-cli finops-customizations rule-based-dimension create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --body @request.json
   flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --name NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-customizations rule-based-dimension create --example > request.json
 ```

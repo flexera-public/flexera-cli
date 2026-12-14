@@ -47,7 +47,7 @@ func newBillingAuditCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Aggregate rule audit data for a month",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing-audit create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing-audit create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing-audit create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing-audit create --org-id ORG_ID --body @request.json\n  flexera-cli finops-billing billing-audit create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing-audit create --org-id ORG_ID --aggregation-columns AGGREGATION_COLUMNS --year-month YEAR_MONTH --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing-audit create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_Audit_indexAuditResults", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

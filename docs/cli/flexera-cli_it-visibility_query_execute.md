@@ -17,6 +17,8 @@ flexera-cli it-visibility query execute [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli it-visibility query execute --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli it-visibility query execute --org-id ORG_ID --query-name QUERY_NAME
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema it-visibility query execute --example > request.json
 ```

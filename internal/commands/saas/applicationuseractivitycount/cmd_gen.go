@@ -42,7 +42,7 @@ func newApplicationUserActivityCountListCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "list",
 		Short:       "List activity counts of the user",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas application-user-activity-count list --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas application-user-activity-count list --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas application-user-activity-count list --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli saas application-user-activity-count list --org-id ORG_ID --managed-app-id MANAGED_APP_ID --unique-id UNIQUE_ID\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas application-user-activity-count list --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_Application_User_Activity_Count_indexActivityCountByRanges", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

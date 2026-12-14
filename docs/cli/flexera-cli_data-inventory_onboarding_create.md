@@ -18,6 +18,8 @@ flexera-cli data-inventory onboarding create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli data-inventory onboarding create --org-id ORG_ID --body @request.json
   flexera-cli data-inventory onboarding create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli data-inventory onboarding create --org-id ORG_ID --connector-name CONNECTOR_NAME --include-bpc INCLUDE_BPC --include-cost-and-usage INCLUDE_COST_AND_USAGE --include-inventory INCLUDE_INVENTORY --provider PROVIDER --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema data-inventory onboarding create --example > request.json
 ```

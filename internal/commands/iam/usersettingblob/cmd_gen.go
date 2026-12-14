@@ -118,7 +118,7 @@ func newUserSettingBlobUploadUrlCmd() *cobra.Command {
 		Use:         "upload-url",
 		Aliases:     []string{"replace"},
 		Short:       "Generates a signed URL to store a user settings object at a specified key, which may represent a page ID or a combination of page ID and prefix ID, used for retrieving user-specific settings.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam user-setting-blob upload-url --body @request.json\n  flexera-cli iam user-setting-blob upload-url --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam user-setting-blob upload-url --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam user-setting-blob upload-url --body @request.json\n  flexera-cli iam user-setting-blob upload-url --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam user-setting-blob upload-url --expiry EXPIRY --id ID --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam user-setting-blob upload-url --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_User_Setting_Blob_retrive_put_url", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

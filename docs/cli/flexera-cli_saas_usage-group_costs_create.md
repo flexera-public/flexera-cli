@@ -18,6 +18,8 @@ flexera-cli saas usage-group costs create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --body @request.json
   flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --ends-at ENDS_AT --overage-cost OVERAGE_COST --starts-at STARTS_AT --total-purchased TOTAL_PURCHASED --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema saas usage-group costs create --example > request.json
 ```

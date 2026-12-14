@@ -20,6 +20,8 @@ flexera-cli finops-billing billing-audit create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-billing billing-audit create --org-id ORG_ID --body @request.json
   flexera-cli finops-billing billing-audit create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-billing billing-audit create --org-id ORG_ID --aggregation-columns AGGREGATION_COLUMNS --year-month YEAR_MONTH --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-billing billing-audit create --example > request.json
 ```

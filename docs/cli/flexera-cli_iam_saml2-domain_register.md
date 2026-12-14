@@ -18,6 +18,8 @@ flexera-cli iam saml2-domain register [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli iam saml2-domain register --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --body @request.json
   flexera-cli iam saml2-domain register --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli iam saml2-domain register --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --name NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema iam saml2-domain register --example > request.json
 ```

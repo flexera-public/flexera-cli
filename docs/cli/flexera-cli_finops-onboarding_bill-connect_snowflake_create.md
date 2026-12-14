@@ -18,6 +18,8 @@ flexera-cli finops-onboarding bill-connect snowflake create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --body @request.json
   flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --account-id ACCOUNT_ID --pat-token PAT_TOKEN --role ROLE --user USER --warehouse WAREHOUSE --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-onboarding bill-connect snowflake create --example > request.json
 ```

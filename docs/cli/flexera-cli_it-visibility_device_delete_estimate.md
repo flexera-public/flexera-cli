@@ -27,6 +27,8 @@ flexera-cli it-visibility device delete estimate [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli it-visibility device delete estimate --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli it-visibility device delete estimate --org-id ORG_ID --device-ids DEVICE_IDS
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema it-visibility device delete estimate --example > request.json
 ```

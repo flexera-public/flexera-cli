@@ -18,6 +18,8 @@ flexera-cli finops-billing billing rules create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-billing billing rules create --org-id ORG_ID --body @request.json
   flexera-cli finops-billing billing rules create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-billing billing rules create --org-id ORG_ID --enabled=true --name NAME --type TYPE --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-billing billing rules create --example > request.json
 ```

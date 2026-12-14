@@ -182,7 +182,7 @@ func newCustomCatalogTagReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Create or update custom catalog tags for a published template under an MSP parent organization",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json\n  flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy custom-catalog tag replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json\n  flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --child-orgs-visibility=true --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy custom-catalog tag replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Policy_CustomCatalog_upsertTag", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

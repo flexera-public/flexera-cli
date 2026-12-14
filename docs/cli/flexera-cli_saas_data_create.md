@@ -18,6 +18,8 @@ flexera-cli saas data create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli saas data create --org-id ORG_ID --body @request.json
   flexera-cli saas data create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli saas data create --org-id ORG_ID --file-name FILE_NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema saas data create --example > request.json
 ```

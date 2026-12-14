@@ -14721,6 +14721,7 @@
         }
       ],
       "bodyFlags": [
+        "customer-ids",
         "description",
         "name"
       ],
@@ -14740,6 +14741,24 @@
       },
       "requestExampleSource": "upstream",
       "bodyFields": [
+        {
+          "flag": "customer-ids",
+          "property": "customerIds",
+          "required": false,
+          "schema": {
+            "description": "The child organization IDs included in this adjustment plan. Each organization can be included in only one plan. A plan with no customerIds will affect **no** customers.",
+            "example": [
+              1010,
+              2020,
+              3030
+            ],
+            "items": {
+              "example": 1010,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
         {
           "flag": "description",
           "property": "description",
@@ -14805,6 +14824,7 @@
         }
       ],
       "bodyFlags": [
+        "customer-ids",
         "enabled",
         "end-after",
         "name",
@@ -14839,6 +14859,24 @@
       },
       "requestExampleSource": "upstream",
       "bodyFields": [
+        {
+          "flag": "customer-ids",
+          "property": "customerIds",
+          "required": false,
+          "schema": {
+            "description": "The IDs of child organizations affected by this adjustment rule. If no customerIds are specified, this will affect **all** customers.",
+            "example": [
+              1010,
+              2020,
+              3030
+            ],
+            "items": {
+              "example": 1010,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
         {
           "flag": "enabled",
           "property": "enabled",
@@ -14936,6 +14974,7 @@
         }
       ],
       "bodyFlags": [
+        "customer-ids",
         "enabled",
         "end-after",
         "name",
@@ -14970,6 +15009,24 @@
       },
       "requestExampleSource": "upstream",
       "bodyFields": [
+        {
+          "flag": "customer-ids",
+          "property": "customerIds",
+          "required": false,
+          "schema": {
+            "description": "The IDs of child organizations affected by this adjustment rule. If no customerIds are specified, this will affect **all** customers.",
+            "example": [
+              1010,
+              2020,
+              3030
+            ],
+            "items": {
+              "example": 1010,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
         {
           "flag": "enabled",
           "property": "enabled",
@@ -16305,6 +16362,7 @@
         }
       ],
       "bodyFlags": [
+        "customer-ids",
         "description",
         "name"
       ],
@@ -16312,6 +16370,24 @@
         "$ref": "#/components/schemas/FinopsBilling_ReplacePlanRequestBody"
       },
       "bodyFields": [
+        {
+          "flag": "customer-ids",
+          "property": "customerIds",
+          "required": false,
+          "schema": {
+            "description": "The child organization IDs included in this adjustment plan. Each organization can be included in only one plan. A plan with no customerIds will affect **no** customers.",
+            "example": [
+              1010,
+              2020,
+              3030
+            ],
+            "items": {
+              "example": 1010,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
         {
           "flag": "description",
           "property": "description",
@@ -16407,6 +16483,7 @@
         }
       ],
       "bodyFlags": [
+        "customer-ids",
         "enabled",
         "end-after",
         "name",
@@ -16417,6 +16494,24 @@
         "$ref": "#/components/schemas/FinopsBilling_CreatePreAdjustmentRequestBody"
       },
       "bodyFields": [
+        {
+          "flag": "customer-ids",
+          "property": "customerIds",
+          "required": false,
+          "schema": {
+            "description": "The IDs of child organizations affected by this adjustment rule. If no customerIds are specified, this will affect **all** customers.",
+            "example": [
+              1010,
+              2020,
+              3030
+            ],
+            "items": {
+              "example": 1010,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
         {
           "flag": "enabled",
           "property": "enabled",
@@ -16544,6 +16639,7 @@
         }
       ],
       "bodyFlags": [
+        "customer-ids",
         "enabled",
         "end-after",
         "name",
@@ -16554,6 +16650,24 @@
         "$ref": "#/components/schemas/FinopsBilling_CreatePreAdjustmentRequestBody"
       },
       "bodyFields": [
+        {
+          "flag": "customer-ids",
+          "property": "customerIds",
+          "required": false,
+          "schema": {
+            "description": "The IDs of child organizations affected by this adjustment rule. If no customerIds are specified, this will affect **all** customers.",
+            "example": [
+              1010,
+              2020,
+              3030
+            ],
+            "items": {
+              "example": 1010,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
         {
           "flag": "enabled",
           "property": "enabled",
@@ -30733,7 +30847,9 @@
         }
       ],
       "bodyFlags": [
+        "customer-org-ids",
         "description",
+        "group-ids",
         "name"
       ],
       "requestSchema": {
@@ -30767,6 +30883,23 @@
       "requestExampleSource": "upstream",
       "bodyFields": [
         {
+          "flag": "customer-org-ids",
+          "property": "customerOrgIds",
+          "required": false,
+          "schema": {
+            "description": "Customer Organization IDs",
+            "example": [
+              2001,
+              2002
+            ],
+            "items": {
+              "example": 11727858058066051000,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        {
           "flag": "description",
           "property": "description",
           "required": false,
@@ -30774,6 +30907,23 @@
             "description": "Description of the access policy",
             "example": "Comprehensive access policy for finance department",
             "type": "string"
+          }
+        },
+        {
+          "flag": "group-ids",
+          "property": "groupIds",
+          "required": false,
+          "schema": {
+            "description": "Group IDs",
+            "example": [
+              1001,
+              1002
+            ],
+            "items": {
+              "example": 135567873249863220,
+              "type": "integer"
+            },
+            "type": "array"
           }
         },
         {
@@ -31149,7 +31299,9 @@
         }
       ],
       "bodyFlags": [
+        "customer-org-ids",
         "description",
+        "group-ids",
         "name"
       ],
       "requestSchema": {
@@ -31182,6 +31334,23 @@
       "requestExampleSource": "upstream",
       "bodyFields": [
         {
+          "flag": "customer-org-ids",
+          "property": "customerOrgIds",
+          "required": false,
+          "schema": {
+            "description": "Customer Organization IDs",
+            "example": [
+              2001,
+              2002
+            ],
+            "items": {
+              "example": 11727858058066051000,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        {
           "flag": "description",
           "property": "description",
           "required": false,
@@ -31189,6 +31358,23 @@
             "description": "Description of the access policy",
             "example": "Comprehensive access policy for finance department",
             "type": "string"
+          }
+        },
+        {
+          "flag": "group-ids",
+          "property": "groupIds",
+          "required": false,
+          "schema": {
+            "description": "Group IDs",
+            "example": [
+              1001,
+              1002
+            ],
+            "items": {
+              "example": 135567873249863220,
+              "type": "integer"
+            },
+            "type": "array"
           }
         },
         {
@@ -33159,7 +33345,9 @@
           "example": 1234
         }
       ],
-      "bodyFlags": [],
+      "bodyFlags": [
+        "user-ids"
+      ],
       "requestSchema": {
         "$ref": "#/components/schemas/Iam_CreateRequestBody10"
       },
@@ -33174,6 +33362,25 @@
         ]
       },
       "requestExampleSource": "upstream",
+      "bodyFields": [
+        {
+          "flag": "user-ids",
+          "property": "userIds",
+          "required": true,
+          "schema": {
+            "description": "The user IDs",
+            "example": [
+              12345,
+              12346
+            ],
+            "items": {
+              "example": 11163365728822974000,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        }
+      ],
       "requestRequired": true,
       "requestMediaTypes": [
         "application/json"
@@ -33391,7 +33598,9 @@
           "example": 1234
         }
       ],
-      "bodyFlags": [],
+      "bodyFlags": [
+        "user-ids"
+      ],
       "requestSchema": {
         "$ref": "#/components/schemas/Iam_CreateRequestBody10"
       },
@@ -33402,6 +33611,25 @@
         ]
       },
       "requestExampleSource": "upstream",
+      "bodyFields": [
+        {
+          "flag": "user-ids",
+          "property": "userIds",
+          "required": true,
+          "schema": {
+            "description": "The user IDs",
+            "example": [
+              12345,
+              12346
+            ],
+            "items": {
+              "example": 11163365728822974000,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        }
+      ],
       "requestRequired": true,
       "requestMediaTypes": [
         "application/json"
@@ -34743,7 +34971,9 @@
           "example": "failed"
         }
       ],
-      "bodyFlags": [],
+      "bodyFlags": [
+        "customer-ids"
+      ],
       "requestSchema": {
         "$ref": "#/components/schemas/Iam_BulkDeleteV2RequestBody"
       },
@@ -34758,6 +34988,27 @@
         ]
       },
       "requestExampleSource": "upstream",
+      "bodyFields": [
+        {
+          "flag": "customer-ids",
+          "property": "customerIds",
+          "required": true,
+          "schema": {
+            "description": "List of customer IDs to delete",
+            "example": [
+              16615217991554857000,
+              6736724084940116000
+            ],
+            "items": {
+              "example": 10948669805371700000,
+              "type": "integer"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ],
       "requestRequired": true,
       "requestMediaTypes": [
         "application/json"
@@ -35287,10 +35538,12 @@
         }
       ],
       "bodyFlags": [
+        "group-ids",
         "invitee-email",
         "invitee-first-name",
         "invitee-last-name",
         "is-sso",
+        "org-role-ids",
         "skip-email-notification"
       ],
       "requestSchema": {
@@ -35338,6 +35591,25 @@
       "requestExampleSource": "upstream",
       "bodyFields": [
         {
+          "flag": "group-ids",
+          "property": "groupIds",
+          "required": false,
+          "schema": {
+            "description": "Array of the groupIDs to affiliate the user",
+            "example": [
+              4147844512031163000,
+              8074528174973268000,
+              10813159038982033000,
+              2592253121567132000
+            ],
+            "items": {
+              "example": 17402757261864673000,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        {
           "flag": "invitee-email",
           "property": "inviteeEmail",
           "required": true,
@@ -35378,6 +35650,23 @@
             "description": "Used to denote if this is a SSO user invite",
             "example": true,
             "type": "boolean"
+          }
+        },
+        {
+          "flag": "org-role-ids",
+          "property": "orgRoleIds",
+          "required": false,
+          "schema": {
+            "description": "Array of roleIDs to be granted in the organization",
+            "example": [
+              7939300547413418000,
+              18295718184424065000
+            ],
+            "items": {
+              "example": 14949125260303575000,
+              "type": "integer"
+            },
+            "type": "array"
           }
         },
         {
@@ -39487,8 +39776,35 @@
         "name"
       ],
       "requestSchema": {
-        "$ref": "#/components/schemas/Iam_CreateRequestBody8"
+        "example": {
+          "description": "Service Account for calling Flexera APIs.",
+          "name": "My Service Account"
+        },
+        "properties": {
+          "description": {
+            "description": "Optional text describing the service account",
+            "example": "Service Account for calling Flexera APIs.",
+            "maxLength": 4096,
+            "type": "string"
+          },
+          "name": {
+            "description": "Friendly name for the service account",
+            "example": "My Service Account",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
       },
+      "requestExample": {
+        "description": "Service Account for calling Flexera APIs.",
+        "name": "My Service Account"
+      },
+      "requestExampleSource": "upstream",
       "bodyFields": [
         {
           "flag": "description",
@@ -43870,6 +44186,7 @@
         "body-dry-run",
         "log-level",
         "name",
+        "project-ids",
         "severity",
         "skip-approvals",
         "template-ref"
@@ -43938,6 +44255,24 @@
             "maxLength": 128,
             "minLength": 1,
             "type": "string"
+          }
+        },
+        {
+          "flag": "project-ids",
+          "property": "projectIds",
+          "required": false,
+          "schema": {
+            "description": "A list of the ids of projects to include in this aggregate. This must not be passed with allProjects.",
+            "example": [
+              60072,
+              60073
+            ],
+            "items": {
+              "example": 510284161433145200,
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
           }
         },
         {
@@ -44311,6 +44646,7 @@
         "body-dry-run",
         "log-level",
         "name",
+        "project-ids",
         "severity",
         "skip-approvals"
       ],
@@ -44367,6 +44703,24 @@
             "maxLength": 128,
             "minLength": 1,
             "type": "string"
+          }
+        },
+        {
+          "flag": "project-ids",
+          "property": "projectIds",
+          "required": false,
+          "schema": {
+            "description": "projectIds is a list of projects the aggregate should create an applied policy in.",
+            "example": [
+              60072,
+              60073
+            ],
+            "items": {
+              "example": 17436064739300452000,
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
           }
         },
         {
@@ -111349,35 +111703,6 @@
         "schemas",
         "userName",
         "name"
-      ],
-      "type": "object"
-    },
-    "Iam_CreateRequestBody8": {
-      "example": {
-        "description": "Service Account for calling Flexera APIs.",
-        "name": "My Service Account"
-      },
-      "properties": {
-        "description": {
-          "description": "Optional text describing the service account",
-          "example": "Service Account for calling Flexera APIs.",
-          "maxLength": 4096,
-          "type": "string"
-        },
-        "name": {
-          "description": "Friendly name for the service account",
-          "example": "My Service Account",
-          "maxLength": 512,
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "name",
-        "id",
-        "createdBy",
-        "kind",
-        "ref"
       ],
       "type": "object"
     },

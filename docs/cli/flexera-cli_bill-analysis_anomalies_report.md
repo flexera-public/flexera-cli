@@ -17,6 +17,8 @@ flexera-cli bill-analysis anomalies report [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli bill-analysis anomalies report --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli bill-analysis anomalies report --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --end-at END_AT --metric METRIC --standard-deviations STANDARD_DEVIATIONS --start-at START_AT --window-size WINDOW_SIZE
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema bill-analysis anomalies report --example > request.json
 ```

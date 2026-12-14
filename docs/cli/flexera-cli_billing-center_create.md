@@ -21,6 +21,8 @@ flexera-cli billing-center create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli billing-center create --org-id ORG_ID --body @request.json
   flexera-cli billing-center create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli billing-center create --org-id ORG_ID --description DESCRIPTION --name NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema billing-center create --example > request.json
 ```

@@ -20,6 +20,8 @@ flexera-cli policy published-template replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json
   flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --template-ref TEMPLATE_REF --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema policy published-template replace --example > request.json
 ```

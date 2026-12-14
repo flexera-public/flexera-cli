@@ -17,6 +17,8 @@ flexera-cli risk compliance control [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli risk compliance control --org-id ORG_ID --standard-name STANDARD_NAME --body @request.json
+Using body field flags:
+  flexera-cli risk compliance control --org-id ORG_ID --standard-name STANDARD_NAME --accounts ACCOUNTS --providers PROVIDERS --regions REGIONS --services SERVICES
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema risk compliance control --example > request.json
 ```

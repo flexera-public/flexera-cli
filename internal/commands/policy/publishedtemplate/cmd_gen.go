@@ -166,7 +166,7 @@ func newPublishedTemplateCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Creates a published template",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy published-template create --org-id ORG_ID --body @request.json\n  flexera-cli policy published-template create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy published-template create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy published-template create --org-id ORG_ID --body @request.json\n  flexera-cli policy published-template create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli policy published-template create --org-id ORG_ID --template-ref TEMPLATE_REF --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy published-template create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Policy_Published_Template_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -480,7 +480,7 @@ func newPublishedTemplateReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Update a published template",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json\n  flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy published-template replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json\n  flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli policy published-template replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --template-ref TEMPLATE_REF --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy published-template replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Policy_Published_Template_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

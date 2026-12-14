@@ -540,7 +540,7 @@ func newBillingOrphansMappingsReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Replace an Azure cost assignment destination",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing-orphans mappings replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-billing billing-orphans mappings replace --org-id ORG_ID --id ID --target-sub-account-id TARGET_SUB_ACCOUNT_ID --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-billing billing-orphans mappings replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsBilling_Billing_Orphans_replaceAzureCostAssignment", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

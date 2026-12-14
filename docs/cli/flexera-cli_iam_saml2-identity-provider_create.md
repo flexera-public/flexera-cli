@@ -18,6 +18,8 @@ flexera-cli iam saml2-identity-provider create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli iam saml2-identity-provider create --org-id ORG_ID --body @request.json
   flexera-cli iam saml2-identity-provider create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli iam saml2-identity-provider create --org-id ORG_ID --certificate-public-key CERTIFICATE_PUBLIC_KEY --issuer-uri ISSUER_URI --name NAME --request-binding REQUEST_BINDING --request-signature-algorithm REQUEST_SIGNATURE_ALGORITHM --response-signature-algorithm RESPONSE_SIGNATURE_ALGORITHM --response-signature-verification RESPONSE_SIGNATURE_VERIFICATION --sign-authn-requests SIGN_AUTHN_REQUESTS --sso-url SSO_URL --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema iam saml2-identity-provider create --example > request.json
 ```

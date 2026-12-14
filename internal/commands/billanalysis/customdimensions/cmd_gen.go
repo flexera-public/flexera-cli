@@ -49,7 +49,7 @@ func newCustomDimensionsCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "create custom_dimensions",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis custom-dimensions create --org-id ORG_ID --body @request.json\n  flexera-cli bill-analysis custom-dimensions create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis custom-dimensions create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis custom-dimensions create --org-id ORG_ID --body @request.json\n  flexera-cli bill-analysis custom-dimensions create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli bill-analysis custom-dimensions create --org-id ORG_ID --name NAME --tag-key TAG_KEY --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis custom-dimensions create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_custom_dimensions_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -323,7 +323,7 @@ func newCustomDimensionsReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "replace custom_dimensions",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis custom-dimensions replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli bill-analysis custom-dimensions replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis custom-dimensions replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis custom-dimensions replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli bill-analysis custom-dimensions replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli bill-analysis custom-dimensions replace --org-id ORG_ID --id ID --name NAME --tag-key TAG_KEY --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis custom-dimensions replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_custom_dimensions_replace", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

@@ -167,7 +167,7 @@ func newMisconfigurationUiFailedAssetExportCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "failed-asset-export",
 		Short:       "Export Failed Assets List.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui failed-asset-export --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui failed-asset-export --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui failed-asset-export --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk misconfiguration-ui failed-asset-export --org-id ORG_ID --accounts ACCOUNTS --rule-name RULE_NAME\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui failed-asset-export --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_export_failed_assets_risk_v1_orgs_orgId_misconfiguration_failed_asset_export_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -394,7 +394,7 @@ func newMisconfigurationUiFailedAssetCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "failed-asset",
 		Short:       "Failed Assets List.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui failed-asset --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui failed-asset --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui failed-asset --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk misconfiguration-ui failed-asset --org-id ORG_ID --accounts ACCOUNTS --rule-name RULE_NAME\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui failed-asset --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_failed_assets_risk_v1_orgs_orgId_misconfiguration_failed_asset_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -507,7 +507,7 @@ func newMisconfigurationUiListCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "list",
 		Short:       "Risk Misconfiguration Rules List.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui list --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui list --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui list --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk misconfiguration-ui list --org-id ORG_ID --accounts ACCOUNTS --feature-type FEATURE_TYPE --providers PROVIDERS --regions REGIONS --services SERVICES\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui list --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_misconfig_rules_risk_v1_orgs_orgId_misconfiguration_list_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -622,7 +622,7 @@ func newMisconfigurationUiOverviewCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "overview",
 		Short:       "Risk Misconfiguration Overview.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui overview --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui overview --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk misconfiguration-ui overview --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk misconfiguration-ui overview --org-id ORG_ID --accounts ACCOUNTS --providers PROVIDERS --regions REGIONS --services SERVICES\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk misconfiguration-ui overview --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_misconfig_overview_risk_v1_orgs_orgId_misconfiguration_overview_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

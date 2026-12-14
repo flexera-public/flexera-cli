@@ -18,6 +18,8 @@ flexera-cli policy policy-manager create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli policy policy-manager create --org-id ORG_ID --body @request.json
   flexera-cli policy policy-manager create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli policy policy-manager create --org-id ORG_ID --name NAME --template-ref TEMPLATE_REF --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema policy policy-manager create --example > request.json
 ```

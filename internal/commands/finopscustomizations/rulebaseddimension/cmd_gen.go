@@ -53,7 +53,7 @@ func newRuleBasedDimensionCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Creates a rule-based dimension",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations rule-based-dimension create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-customizations rule-based-dimension create --org-id ORG_ID --id ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations rule-based-dimension create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsCustomizations_Rule_Based_Dimension_rule_based_dimension_create", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -598,7 +598,7 @@ func newRuleBasedDimensionUpdateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "update",
 		Short:       "Updates a rule-based dimension",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations rule-based-dimension update --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations rule-based-dimension update --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations rule-based-dimension update --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations rule-based-dimension update --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations rule-based-dimension update --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-customizations rule-based-dimension update --org-id ORG_ID --id ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations rule-based-dimension update --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsCustomizations_Rule_Based_Dimension_rule_based_dimension_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

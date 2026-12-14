@@ -55,7 +55,7 @@ func newSavedFiltersCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Creates a saved filter",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations saved-filters create --org-id ORG_ID --body @request.json\n  flexera-cli finops-customizations saved-filters create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations saved-filters create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations saved-filters create --org-id ORG_ID --body @request.json\n  flexera-cli finops-customizations saved-filters create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-customizations saved-filters create --org-id ORG_ID --name NAME --visibility VISIBILITY --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations saved-filters create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsCustomizations_Saved_Filters_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -401,7 +401,7 @@ func newSavedFiltersReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Updates a saved filter",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations saved-filters replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --description DESCRIPTION --name NAME --visibility VISIBILITY --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations saved-filters replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsCustomizations_Saved_Filters_update", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

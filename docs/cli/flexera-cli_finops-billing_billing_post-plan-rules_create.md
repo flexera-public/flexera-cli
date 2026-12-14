@@ -18,6 +18,8 @@ flexera-cli finops-billing billing post-plan-rules create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --body @request.json
   flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-billing billing post-plan-rules create --org-id ORG_ID --enabled=true --name NAME --type TYPE --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-billing billing post-plan-rules create --example > request.json
 ```
@@ -26,6 +28,7 @@ Validated illustrative body, when available (review before use):
 
 ```
       --body string                raw JSON body (inline | @file | @-); overrides body field flags
+      --customer-ids int64Slice    customerIds (body); The IDs of child organizations affected by this adjustment rule. If no customerIds are specified, this will affect **all** customers.; CLI: comma-separated values or repeated flag; illustrative example: [1010,2020,3030] (default [])
       --dry-run[=true|false]       print the planned operation as JSON and exit without calling the API
       --enabled[=true|false]       enabled (body); required by API; A rule that is not enabled will not run.; illustrative example: true
       --end-after string           endAfter (body); The last date this rule applies.; format: date; illustrative example: "2023-05-17"

@@ -394,7 +394,7 @@ func newManagedApplicationUpdateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "update",
 		Short:       "Update managed application",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --body @request.json\n  flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas managed-application update --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --body @request.json\n  flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas managed-application update --org-id ORG_ID --managed-app-id MANAGED_APP_ID --is-active=true --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas managed-application update --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_Managed_Application_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
