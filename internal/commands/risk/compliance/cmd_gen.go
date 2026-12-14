@@ -53,7 +53,7 @@ func newComplianceCisCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "cis",
 		Short:       "Get CIS Benchmark Details.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance cis --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance cis --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance cis --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk compliance cis --org-id ORG_ID --accounts ACCOUNTS --etime ETIME --imc=true --level LEVEL --providers PROVIDERS --regions REGIONS --services SERVICES\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance cis --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_cis_benchmark_details_risk_v1_orgs_orgId_compliance_cis_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -162,7 +162,7 @@ func newComplianceExportCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "export",
 		Short:       "Export Compliance Chart Data.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance export --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance export --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance export --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk compliance export --org-id ORG_ID --accounts ACCOUNTS --format FORMAT --imc=true --providers PROVIDERS --regions REGIONS --services SERVICES --snapback SNAPBACK\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance export --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_export_compliance_data_risk_v1_orgs_orgId_compliance_export_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -278,7 +278,7 @@ func newComplianceStandardCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "standard",
 		Short:       "Compliance Standards.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance standard --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance standard --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance standard --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk compliance standard --org-id ORG_ID --accounts ACCOUNTS --etime ETIME --providers PROVIDERS --regions REGIONS --services SERVICES\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance standard --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_compliance_standards_risk_v1_orgs_orgId_compliance_standard_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -374,7 +374,7 @@ func newComplianceTrendCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "trend",
 		Short:       "Compliance Favorites.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance trend --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance trend --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance trend --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli risk compliance trend --org-id ORG_ID --accounts ACCOUNTS --days DAYS --providers PROVIDERS --regions REGIONS --services SERVICES\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance trend --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_compliance_favorites_risk_v1_orgs_orgId_compliance_trend_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -475,7 +475,7 @@ func newComplianceControlCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "control",
 		Short:       "Get Standard Control Details.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance control --org-id ORG_ID --standard-name STANDARD_NAME --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance control --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance control --org-id ORG_ID --standard-name STANDARD_NAME --body @request.json\nUsing body field flags:\n  flexera-cli risk compliance control --org-id ORG_ID --standard-name STANDARD_NAME --accounts ACCOUNTS --providers PROVIDERS --regions REGIONS --services SERVICES\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance control --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_get_standard_control_details_risk_v1_orgs_orgId_compliance_standard_name_control_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -649,7 +649,7 @@ func newComplianceFavoriteCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "favorite",
 		Short:       "Toggle Compliance Standard Favorite Status.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance favorite --org-id ORG_ID --body @request.json\n  flexera-cli risk compliance favorite --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance favorite --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli risk compliance favorite --org-id ORG_ID --body @request.json\n  flexera-cli risk compliance favorite --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli risk compliance favorite --org-id ORG_ID --compliance-standard COMPLIANCE_STANDARD --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema risk compliance favorite --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Risk_toggle_compliance_favorite_risk_v1_orgs_orgId_compliance_favorite_patch", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

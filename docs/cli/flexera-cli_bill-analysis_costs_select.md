@@ -22,6 +22,8 @@ flexera-cli bill-analysis costs select [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli bill-analysis costs select --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli bill-analysis costs select --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --dimensions DIMENSIONS --end-at END_AT --limit LIMIT --metrics METRICS --start-at START_AT
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema bill-analysis costs select --example > request.json
 ```

@@ -62,7 +62,7 @@ func newOnboardingCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Onboarding: Create",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli data-inventory onboarding create --org-id ORG_ID --body @request.json\n  flexera-cli data-inventory onboarding create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema data-inventory onboarding create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli data-inventory onboarding create --org-id ORG_ID --body @request.json\n  flexera-cli data-inventory onboarding create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli data-inventory onboarding create --org-id ORG_ID --connector-name CONNECTOR_NAME --include-bpc INCLUDE_BPC --include-cost-and-usage INCLUDE_COST_AND_USAGE --include-inventory INCLUDE_INVENTORY --provider PROVIDER --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema data-inventory onboarding create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Divnt_trigger_onboarding_post_data_inventory_v1_orgs_org_id_onboarding_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

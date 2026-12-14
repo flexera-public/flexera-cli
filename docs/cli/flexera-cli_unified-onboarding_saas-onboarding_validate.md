@@ -18,6 +18,8 @@ flexera-cli unified-onboarding saas-onboarding validate [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --body @request.json
   flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --provider PROVIDER --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema unified-onboarding saas-onboarding validate --example > request.json
 ```

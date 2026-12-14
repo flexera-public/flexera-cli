@@ -18,6 +18,8 @@ flexera-cli saas license fees create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --body @request.json
   flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli saas license fees create --org-id ORG_ID --license-id LICENSE_ID --currency CURRENCY --effective-at EFFECTIVE_AT --frequency-type FREQUENCY_TYPE --miscellaneous-fees MISCELLANEOUS_FEES --name NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema saas license fees create --example > request.json
 ```

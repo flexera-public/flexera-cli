@@ -140,7 +140,7 @@ func newBillUploadOperationsCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "operations",
 		Short:       "POST /optima/orgs/{orgId}/billUploads/{billUploadId}/operations",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --body @request.json\n  flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-upload operations --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --body @request.json\n  flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --operation OPERATION --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-upload operations --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillUpload_BillUpload_createOperation", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -262,7 +262,7 @@ func newBillUploadCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "POST /optima/orgs/{orgId}/billUploads",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-upload create --org-id ORG_ID --body @request.json\n  flexera-cli bill-upload create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-upload create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-upload create --org-id ORG_ID --body @request.json\n  flexera-cli bill-upload create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli bill-upload create --org-id ORG_ID --bill-connect-id BILL_CONNECT_ID --billing-period BILLING_PERIOD --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-upload create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillUpload_BillUpload_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

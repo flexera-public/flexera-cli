@@ -52,7 +52,7 @@ func newBillConnectSnowflakeCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a Snowflake bill connect",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect snowflake create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-onboarding bill-connect snowflake create --org-id ORG_ID --account-id ACCOUNT_ID --pat-token PAT_TOKEN --role ROLE --user USER --warehouse WAREHOUSE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect snowflake create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsOnboarding_Bill_Connect_Snowflake_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -348,7 +348,7 @@ func newBillConnectSnowflakeUpdateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "update",
 		Short:       "Update a Snowflake bill connect",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect snowflake update --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-onboarding bill-connect snowflake update --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect snowflake update --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect snowflake update --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-onboarding bill-connect snowflake update --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-onboarding bill-connect snowflake update --org-id ORG_ID --id ID --pat-token PAT_TOKEN --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect snowflake update --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsOnboarding_Bill_Connect_Snowflake_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

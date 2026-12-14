@@ -53,7 +53,7 @@ func newUsageGroupCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create Usage group for the specified SaaS object",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas usage-group create --org-id ORG_ID --body @request.json\n  flexera-cli saas usage-group create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas usage-group create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas usage-group create --org-id ORG_ID --body @request.json\n  flexera-cli saas usage-group create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas usage-group create --org-id ORG_ID --managed-app-id MANAGED_APP_ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas usage-group create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_Usage_Group_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -174,7 +174,7 @@ func newUsageGroupCostsCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a usage cost for the specified usage group",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --body @request.json\n  flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas usage-group costs create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --body @request.json\n  flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas usage-group costs create --org-id ORG_ID --usage-group-id USAGE_GROUP_ID --ends-at ENDS_AT --overage-cost OVERAGE_COST --starts-at STARTS_AT --total-purchased TOTAL_PURCHASED --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas usage-group costs create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_Usage_Group_createCost", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

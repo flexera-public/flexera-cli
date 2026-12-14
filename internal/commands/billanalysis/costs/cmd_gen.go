@@ -57,7 +57,7 @@ func newCostsExportSelectCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "exportSelect costs",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis costs export-select create --org-id ORG_ID --body @request.json\n  flexera-cli bill-analysis costs export-select create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis costs export-select create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis costs export-select create --org-id ORG_ID --body @request.json\n  flexera-cli bill-analysis costs export-select create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli bill-analysis costs export-select create --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --dimensions DIMENSIONS --end-at END_AT --metrics METRICS --start-at START_AT --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis costs export-select create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_costs_exportSelect", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -219,7 +219,7 @@ func newCostsAggregatedCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "aggregated",
 		Short:       "aggregated costs",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis costs aggregated --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis costs aggregated --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis costs aggregated --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli bill-analysis costs aggregated --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --end-at END_AT --metrics METRICS --start-at START_AT\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis costs aggregated --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_costs_aggregated", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -410,7 +410,7 @@ func newCostsSelectCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "select",
 		Short:       "select costs",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis costs select --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis costs select --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis costs select --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli bill-analysis costs select --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --dimensions DIMENSIONS --end-at END_AT --limit LIMIT --metrics METRICS --start-at START_AT\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis costs select --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_costs_select", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

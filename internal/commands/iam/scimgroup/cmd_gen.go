@@ -50,7 +50,7 @@ func newSCIMGroupCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a group in an org.",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam scim-group create --org-id ORG_ID --body @request.json\n  flexera-cli iam scim-group create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam scim-group create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam scim-group create --org-id ORG_ID --body @request.json\n  flexera-cli iam scim-group create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam scim-group create --org-id ORG_ID --display-name DISPLAY_NAME --schemas SCHEMAS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam scim-group create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_SCIM_Group_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -333,7 +333,7 @@ func newSCIMGroupReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Replace a group's attributes",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam scim-group replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli iam scim-group replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam scim-group replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam scim-group replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli iam scim-group replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam scim-group replace --org-id ORG_ID --id ID --display-name DISPLAY_NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam scim-group replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_SCIM_Group_replace", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

@@ -18,6 +18,8 @@ flexera-cli graphql table-schema [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli graphql table-schema --org-id ORG_ID --body @request.json
   flexera-cli graphql table-schema --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli graphql table-schema --org-id ORG_ID --query QUERY --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema graphql table-schema --example > request.json
 ```

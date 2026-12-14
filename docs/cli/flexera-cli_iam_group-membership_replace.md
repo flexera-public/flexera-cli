@@ -18,6 +18,8 @@ flexera-cli iam group-membership replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --body @request.json
   flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --user-ids USER_IDS --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema iam group-membership replace --example > request.json
 ```
@@ -30,6 +32,7 @@ Validated illustrative body, when available (review before use):
       --group-id int               groupId (path, required); The ID of the Group; required by API; illustrative example: 1234
   -h, --help[=true|false]          help for replace
   -i, --interactive[=true|false]   edit inputs in a terminal form, review a plan and approve with typed yes
+      --user-ids int64Slice        userIds (body); required by API; The user IDs; CLI: comma-separated values or repeated flag; illustrative example: [12345,12346] (default [])
       --yes[=true|false]           confirm the operation (required for destructive ops)
 ```
 

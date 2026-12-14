@@ -40,10 +40,12 @@ func NewCmd() *cobra.Command {
 func newOrganizationInvitationCreateCmd() *cobra.Command {
 	var (
 		bodyRaw                string
+		fGroupIDs              []int64
 		fInviteeEmail          string
 		fInviteeFirstName      string
 		fInviteeLastName       string
 		fIsSso                 bool
+		fOrgRoleIDs            []int64
 		fSkipEmailNotification bool
 		dryRun                 bool
 		yes                    bool
@@ -52,7 +54,7 @@ func newOrganizationInvitationCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an invitation to an org",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam organization-invitation create --org-id ORG_ID --body @request.json\n  flexera-cli iam organization-invitation create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam organization-invitation create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam organization-invitation create --org-id ORG_ID --body @request.json\n  flexera-cli iam organization-invitation create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam organization-invitation create --org-id ORG_ID --invitee-email INVITEE_EMAIL --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam organization-invitation create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_Organization_Invitation_create", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -71,6 +73,9 @@ func newOrganizationInvitationCreateCmd() *cobra.Command {
 				return err
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("group-ids") {
+				fields["groupIds"] = fGroupIDs
+			}
 			if cmd.Flags().Changed("invitee-email") {
 				fields["inviteeEmail"] = fInviteeEmail
 			}
@@ -82,6 +87,9 @@ func newOrganizationInvitationCreateCmd() *cobra.Command {
 			}
 			if cmd.Flags().Changed("is-sso") {
 				fields["isSso"] = fIsSso
+			}
+			if cmd.Flags().Changed("org-role-ids") {
+				fields["orgRoleIds"] = fOrgRoleIDs
 			}
 			if cmd.Flags().Changed("skip-email-notification") {
 				fields["skipEmailNotification"] = fSkipEmailNotification
@@ -148,10 +156,12 @@ func newOrganizationInvitationCreateCmd() *cobra.Command {
 			}
 		},
 	}
+	c.Flags().Int64SliceVar(&fGroupIDs, "group-ids", nil, "groupIds (body)")
 	c.Flags().StringVar(&fInviteeEmail, "invitee-email", "", "inviteeEmail (body)")
 	c.Flags().StringVar(&fInviteeFirstName, "invitee-first-name", "", "inviteeFirstName (body)")
 	c.Flags().StringVar(&fInviteeLastName, "invitee-last-name", "", "inviteeLastName (body)")
 	c.Flags().BoolVar(&fIsSso, "is-sso", false, "isSso (body)")
+	c.Flags().Int64SliceVar(&fOrgRoleIDs, "org-role-ids", nil, "orgRoleIds (body)")
 	c.Flags().BoolVar(&fSkipEmailNotification, "skip-email-notification", false, "skipEmailNotification (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")

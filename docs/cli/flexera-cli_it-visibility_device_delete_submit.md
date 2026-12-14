@@ -30,6 +30,8 @@ flexera-cli it-visibility device delete submit [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli it-visibility device delete submit --org-id ORG_ID --body @request.json
   flexera-cli it-visibility device delete submit --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli it-visibility device delete submit --org-id ORG_ID --device-ids DEVICE_IDS --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema it-visibility device delete submit --example > request.json
 ```

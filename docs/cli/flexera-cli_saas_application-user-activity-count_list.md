@@ -20,6 +20,8 @@ flexera-cli saas application-user-activity-count list [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli saas application-user-activity-count list --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli saas application-user-activity-count list --org-id ORG_ID --managed-app-id MANAGED_APP_ID --unique-id UNIQUE_ID
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema saas application-user-activity-count list --example > request.json
 ```

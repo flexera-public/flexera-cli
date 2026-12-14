@@ -124,7 +124,7 @@ func newOnboardingDatabricksValidateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "databricks-validate",
 		Short:       "Databricks Onboarding: Validate connection",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding databricks-validate --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding databricks-validate --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding databricks-validate --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding databricks-validate --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding databricks-validate --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli unified-onboarding onboarding databricks-validate --org-id ORG_ID --account-id ACCOUNT_ID --body-client-id BODY_CLIENT_ID --body-client-secret BODY_CLIENT_SECRET --sql-warehouse-id SQL_WAREHOUSE_ID --workspace-url WORKSPACE_URL --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding databricks-validate --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Uobs_validate_databricks_uobs_v1_orgs_org_id_cloud_databricks_validate_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -259,7 +259,7 @@ func newOnboardingDatabricksCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Onboarding Databricks: Create",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding databricks create --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding databricks create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding databricks create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding databricks create --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding databricks create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli unified-onboarding onboarding databricks create --org-id ORG_ID --account-id ACCOUNT_ID --body-client-id BODY_CLIENT_ID --body-client-secret BODY_CLIENT_SECRET --connector-name CONNECTOR_NAME --include-cost-and-usage INCLUDE_COST_AND_USAGE --sql-warehouse-id SQL_WAREHOUSE_ID --workspace-url WORKSPACE_URL --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding databricks create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Uobs_trigger_onboarding_post_databricks_uobs_v1_orgs_org_id_cloud_onboarding_databricks_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -531,7 +531,7 @@ func newOnboardingSnowflakeCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Onboarding Snowflake: Create",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding snowflake create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli unified-onboarding onboarding snowflake create --org-id ORG_ID --account-id ACCOUNT_ID --connector-name CONNECTOR_NAME --include-cost-and-usage INCLUDE_COST_AND_USAGE --include-dco INCLUDE_DCO --programmatic-access-token PROGRAMMATIC_ACCESS_TOKEN --role ROLE --user-name USER_NAME --warehouse-name WAREHOUSE_NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding snowflake create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Uobs_trigger_onboarding_post_snowflake_uobs_v1_orgs_org_id_cloud_onboarding_snowflake_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -676,7 +676,7 @@ func newOnboardingSnowflakeValidateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "snowflake-validate",
 		Short:       "Snowflake Onboarding: Validate connection",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding snowflake-validate --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding snowflake-validate --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding snowflake-validate --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding onboarding snowflake-validate --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding onboarding snowflake-validate --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli unified-onboarding onboarding snowflake-validate --org-id ORG_ID --account-id ACCOUNT_ID --programmatic-access-token PROGRAMMATIC_ACCESS_TOKEN --role ROLE --user-name USER_NAME --warehouse-name WAREHOUSE_NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding onboarding snowflake-validate --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Uobs_validate_snowflake_uobs_v1_orgs_org_id_cloud_snowflake_validate_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

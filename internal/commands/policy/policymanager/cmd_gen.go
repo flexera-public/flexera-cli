@@ -59,7 +59,7 @@ func newPolicyManagerCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a Policy Manager",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy policy-manager create --org-id ORG_ID --body @request.json\n  flexera-cli policy policy-manager create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy policy-manager create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli policy policy-manager create --org-id ORG_ID --body @request.json\n  flexera-cli policy policy-manager create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli policy policy-manager create --org-id ORG_ID --name NAME --template-ref TEMPLATE_REF --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema policy policy-manager create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Policy_Policy_Manager_create", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

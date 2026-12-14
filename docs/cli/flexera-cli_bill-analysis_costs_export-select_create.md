@@ -18,6 +18,8 @@ flexera-cli bill-analysis costs export-select create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli bill-analysis costs export-select create --org-id ORG_ID --body @request.json
   flexera-cli bill-analysis costs export-select create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli bill-analysis costs export-select create --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --dimensions DIMENSIONS --end-at END_AT --metrics METRICS --start-at START_AT --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema bill-analysis costs export-select create --example > request.json
 ```

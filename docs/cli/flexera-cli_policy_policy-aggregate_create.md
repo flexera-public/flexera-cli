@@ -22,6 +22,8 @@ flexera-cli policy policy-aggregate create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli policy policy-aggregate create --org-id ORG_ID --body @request.json
   flexera-cli policy policy-aggregate create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli policy policy-aggregate create --org-id ORG_ID --name NAME --template-ref TEMPLATE_REF --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema policy policy-aggregate create --example > request.json
 ```
@@ -38,6 +40,7 @@ Validated illustrative body, when available (review before use):
   -i, --interactive[=true|false]      edit inputs in a terminal form, review a plan and approve with typed yes
       --log-level string              logLevel (body); logLevel defines the amount of information written to log. It must be either 'full', to log everything, 'context', to log everything except the body responses, or 'error', to only log errors and the information on when the evaluation started and ended.; enum: ["full","context","error"]; API default: "full"; illustrative example: "full"
       --name string                   name (body); required by API; name provides a name for this specific application of the policy.; minLength: 1; maxLength: 128; illustrative example: "us_east_unattached_volumes"
+      --project-ids int64Slice        projectIds (body); A list of the ids of projects to include in this aggregate. This must not be passed with allProjects.; CLI: comma-separated values or repeated flag; items.format: "int64"; illustrative example: [60072,60073] (default [])
       --severity string               severity (body); Severity describes the excepted level of concern / urgency which incidents raised by the applied policy should be addressed within the organization. This is set at the template level, but can be set to a different value during policy application. If a value isn't passed during policy application, the template's value will be used.; enum: ["low","medium","high","critical"]; illustrative example: "low"
       --skip-approvals[=true|false]   skipApprovals (body); When enabled, the policy will bypass any manual approval steps and automatically take actions as defined in the policy. This feature is designed to streamline the policy enforcement process and reduce the need for manual intervention. However, enabling automatic actions may result in changes being applied without human review.; API default: false; illustrative example: false
       --template-ref string           templateRef (body); required by API; The \"templateRef\" is used to specify the published template that is to be applied. This field accepts a published template reference like: \"ref::3::policy:published-template:5b06ead5e0dacc007058c784\". A published template must not be applied outside its org.; illustrative example: "ref:::org/2345:policy:published-template:5b06ead5e0dacc007058c784"

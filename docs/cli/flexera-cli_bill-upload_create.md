@@ -21,6 +21,8 @@ flexera-cli bill-upload create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli bill-upload create --org-id ORG_ID --body @request.json
   flexera-cli bill-upload create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli bill-upload create --org-id ORG_ID --bill-connect-id BILL_CONNECT_ID --billing-period BILLING_PERIOD --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema bill-upload create --example > request.json
 ```

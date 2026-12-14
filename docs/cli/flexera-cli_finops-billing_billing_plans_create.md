@@ -18,6 +18,8 @@ flexera-cli finops-billing billing plans create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-billing billing plans create --org-id ORG_ID --body @request.json
   flexera-cli finops-billing billing plans create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-billing billing plans create --org-id ORG_ID --name NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-billing billing plans create --example > request.json
 ```
@@ -26,6 +28,7 @@ Validated illustrative body, when available (review before use):
 
 ```
       --body string                raw JSON body (inline | @file | @-); overrides body field flags
+      --customer-ids int64Slice    customerIds (body); The child organization IDs included in this adjustment plan. Each organization can be included in only one plan. A plan with no customerIds will affect **no** customers.; CLI: comma-separated values or repeated flag; illustrative example: [1010,2020,3030] (default [])
       --description string         description (body); Description of the adjustment plan; illustrative example: "Gold Tier Customers enjoy our highest discounts"
       --dry-run[=true|false]       print the planned operation as JSON and exit without calling the API
   -h, --help[=true|false]          help for create

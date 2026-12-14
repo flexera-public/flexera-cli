@@ -24,6 +24,8 @@ flexera-cli finops-customizations report-subscriptions-status update [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --body @request.json
   flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --action ACTION --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-customizations report-subscriptions-status update --example > request.json
 ```

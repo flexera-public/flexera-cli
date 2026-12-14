@@ -20,6 +20,8 @@ flexera-cli policy custom-catalog tag replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json
   flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli policy custom-catalog tag replace --org-id ORG_ID --published-template-id PUBLISHED_TEMPLATE_ID --child-orgs-visibility=true --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema policy custom-catalog tag replace --example > request.json
 ```

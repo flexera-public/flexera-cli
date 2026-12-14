@@ -52,7 +52,7 @@ func newBillingCentersCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a new BillingCenter",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli billing-center create --org-id ORG_ID --body @request.json\n  flexera-cli billing-center create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema billing-center create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli billing-center create --org-id ORG_ID --body @request.json\n  flexera-cli billing-center create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli billing-center create --org-id ORG_ID --description DESCRIPTION --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema billing-center create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillingCenterService_BillingCenters_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -395,7 +395,7 @@ func newBillingCentersReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Update a BillingCenter",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --body @request.json\n  flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema billing-center replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --body @request.json\n  flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli billing-center replace --org-id ORG_ID --billing-center BILLING_CENTER --description DESCRIPTION --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema billing-center replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillingCenterService_BillingCenters_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

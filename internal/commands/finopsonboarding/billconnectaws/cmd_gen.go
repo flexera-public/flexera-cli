@@ -59,7 +59,7 @@ func newBillConnectAWSIamRoleCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Creates an AWS bill connect using the IAM Role-based authorization method",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect aws iam-role create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-onboarding bill-connect aws iam-role create --org-id ORG_ID --bill-account-id BILL_ACCOUNT_ID --bucket-name BUCKET_NAME --bucket-path BUCKET_PATH --sts-role-arn STS_ROLE_ARN --sts-role-session-name STS_ROLE_SESSION_NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect aws iam-role create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsOnboarding_Bill_Connect_AWS_createIAMRole", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -214,7 +214,7 @@ func newBillConnectAWSIamUserCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create an AWS bill connect using legacy IAM User-based authorization method",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect aws iam-user create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect aws iam-user create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect aws iam-user create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-onboarding bill-connect aws iam-user create --org-id ORG_ID --body @request.json\n  flexera-cli finops-onboarding bill-connect aws iam-user create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-onboarding bill-connect aws iam-user create --org-id ORG_ID --access-key ACCESS_KEY --bill-account-id BILL_ACCOUNT_ID --bucket-name BUCKET_NAME --bucket-path BUCKET_PATH --secret-access-key SECRET_ACCESS_KEY --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-onboarding bill-connect aws iam-user create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsOnboarding_Bill_Connect_AWS_createIAMUser", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

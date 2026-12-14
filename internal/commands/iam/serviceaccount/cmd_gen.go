@@ -49,7 +49,7 @@ func newServiceAccountCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create a service account",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam service-account create --org-id ORG_ID --body @request.json\n  flexera-cli iam service-account create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam service-account create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam service-account create --org-id ORG_ID --body @request.json\n  flexera-cli iam service-account create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam service-account create --org-id ORG_ID --name NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam service-account create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_Service_Account_Create", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

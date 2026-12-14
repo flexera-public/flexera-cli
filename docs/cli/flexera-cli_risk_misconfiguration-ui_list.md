@@ -17,6 +17,8 @@ flexera-cli risk misconfiguration-ui list [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli risk misconfiguration-ui list --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli risk misconfiguration-ui list --org-id ORG_ID --accounts ACCOUNTS --feature-type FEATURE_TYPE --providers PROVIDERS --regions REGIONS --services SERVICES
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema risk misconfiguration-ui list --example > request.json
 ```

@@ -90,7 +90,7 @@ func newCurrencySettingReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "update currency_setting",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis currency-setting replace --org-id ORG_ID --body @request.json\n  flexera-cli bill-analysis currency-setting replace --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis currency-setting replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis currency-setting replace --org-id ORG_ID --body @request.json\n  flexera-cli bill-analysis currency-setting replace --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli bill-analysis currency-setting replace --org-id ORG_ID --value VALUE --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis currency-setting replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_currency_setting_update", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

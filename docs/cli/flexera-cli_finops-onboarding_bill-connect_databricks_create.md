@@ -18,6 +18,8 @@ flexera-cli finops-onboarding bill-connect databricks create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-onboarding bill-connect databricks create --org-id ORG_ID --body @request.json
   flexera-cli finops-onboarding bill-connect databricks create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-onboarding bill-connect databricks create --org-id ORG_ID --account-id ACCOUNT_ID --body-client-id BODY_CLIENT_ID --body-client-secret BODY_CLIENT_SECRET --sql-warehouse-id SQL_WAREHOUSE_ID --workspace-url WORKSPACE_URL --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-onboarding bill-connect databricks create --example > request.json
 ```

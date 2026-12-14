@@ -21,6 +21,8 @@ flexera-cli bill-upload operations [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --body @request.json
   flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli bill-upload operations --org-id ORG_ID --bill-upload-id BILL_UPLOAD_ID --operation OPERATION --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema bill-upload operations --example > request.json
 ```

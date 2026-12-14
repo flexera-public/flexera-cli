@@ -18,6 +18,8 @@ flexera-cli finops-billing invoice-templates create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-billing invoice-templates create --org-id ORG_ID --body @request.json
   flexera-cli finops-billing invoice-templates create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-billing invoice-templates create --org-id ORG_ID --cost-metric COST_METRIC --display-logo-within-pdf=true --export-type EXPORT_TYPE --period-type PERIOD_TYPE --template-name TEMPLATE_NAME --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-billing invoice-templates create --example > request.json
 ```

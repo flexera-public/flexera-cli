@@ -47,7 +47,7 @@ func newSaaSDataCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Create SaaS data entry",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas data create --org-id ORG_ID --body @request.json\n  flexera-cli saas data create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas data create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli saas data create --org-id ORG_ID --body @request.json\n  flexera-cli saas data create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli saas data create --org-id ORG_ID --file-name FILE_NAME --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema saas data create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Saas_SaaS_Data_create", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

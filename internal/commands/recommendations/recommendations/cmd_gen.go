@@ -375,7 +375,7 @@ func newRecommendationsUpdateStatusCmd() *cobra.Command {
 		Use:         "update-status",
 		Aliases:     []string{"updatestatus"},
 		Short:       "updateStatus Recommendations",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli recommendations update-status --org-id ORG_ID --body @request.json\n  flexera-cli recommendations update-status --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema recommendations update-status --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli recommendations update-status --org-id ORG_ID --body @request.json\n  flexera-cli recommendations update-status --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli recommendations update-status --org-id ORG_ID --id ID --status STATUS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema recommendations update-status --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "OptimaRecommendations_Recommendations_updateStatus", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

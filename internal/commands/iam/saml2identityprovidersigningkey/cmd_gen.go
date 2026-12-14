@@ -47,7 +47,7 @@ func newSAML2IdentityProviderSigningKeyGenerateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "generate",
 		Short:       "Generate a new signing key",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam saml2-identity-provider-signing-key generate --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --body @request.json\n  flexera-cli iam saml2-identity-provider-signing-key generate --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam saml2-identity-provider-signing-key generate --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam saml2-identity-provider-signing-key generate --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --body @request.json\n  flexera-cli iam saml2-identity-provider-signing-key generate --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam saml2-identity-provider-signing-key generate --org-id ORG_ID --identity-provider-id IDENTITY_PROVIDER_ID --validity-years VALIDITY_YEARS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam saml2-identity-provider-signing-key generate --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_SAML2_Identity_Provider_Signing_Key_generate", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

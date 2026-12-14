@@ -17,6 +17,8 @@ flexera-cli risk compliance export [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli risk compliance export --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli risk compliance export --org-id ORG_ID --accounts ACCOUNTS --format FORMAT --imc=true --providers PROVIDERS --regions REGIONS --services SERVICES --snapback SNAPBACK
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema risk compliance export --example > request.json
 ```

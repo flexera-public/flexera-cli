@@ -53,7 +53,7 @@ func newAnomaliesReportCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "report",
 		Short:       "report anomalies",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis anomalies report --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis anomalies report --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis anomalies report --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli bill-analysis anomalies report --org-id ORG_ID --billing-center-ids BILLING_CENTER_IDS --end-at END_AT --metric METRIC --standard-deviations STANDARD_DEVIATIONS --start-at START_AT --window-size WINDOW_SIZE\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis anomalies report --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_anomalies_report", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -223,7 +223,7 @@ func newAnomaliesListCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "list",
 		Short:       "index anomalies",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis anomalies list --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis anomalies list --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis anomalies list --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli bill-analysis anomalies list --org-id ORG_ID --end-at END_AT --metric METRIC --start-at START_AT\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis anomalies list --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_anomalies_index", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -325,7 +325,7 @@ func newAnomaliesAggregatedCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "aggregated",
 		Short:       "aggregated anomalies",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis anomalies aggregated --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis anomalies aggregated --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli bill-analysis anomalies aggregated --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli bill-analysis anomalies aggregated --org-id ORG_ID --end-at END_AT --metric METRIC --start-at START_AT\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema bill-analysis anomalies aggregated --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "BillAnalysis_anomalies_aggregated", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

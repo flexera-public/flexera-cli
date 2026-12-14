@@ -159,7 +159,7 @@ func newOAuth2CredentialReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Create a Credential",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli credential oauth2-credential replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli credential oauth2-credential replace --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema credential oauth2-credential replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli credential oauth2-credential replace --org-id ORG_ID --id ID --body @request.json\n  flexera-cli credential oauth2-credential replace --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli credential oauth2-credential replace --org-id ORG_ID --id ID --grant-type GRANT_TYPE --name NAME --token-url TOKEN_URL --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema credential oauth2-credential replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Cred_OAuth2_Credential_create_org", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -284,7 +284,7 @@ func newOAuth2CredentialProjectReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Create a Credential",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli credential oauth2-credential project replace --project-id PROJECT_ID --id ID --body @request.json\n  flexera-cli credential oauth2-credential project replace --project-id PROJECT_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema credential oauth2-credential project replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli credential oauth2-credential project replace --project-id PROJECT_ID --id ID --body @request.json\n  flexera-cli credential oauth2-credential project replace --project-id PROJECT_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli credential oauth2-credential project replace --project-id PROJECT_ID --id ID --grant-type GRANT_TYPE --name NAME --token-url TOKEN_URL --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema credential oauth2-credential project replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Cred_OAuth2_Credential_create_project", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

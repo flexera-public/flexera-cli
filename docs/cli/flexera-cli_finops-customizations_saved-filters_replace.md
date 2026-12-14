@@ -18,6 +18,8 @@ flexera-cli finops-customizations saved-filters replace [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --body @request.json
   flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-customizations saved-filters replace --org-id ORG_ID --id ID --description DESCRIPTION --name NAME --visibility VISIBILITY --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-customizations saved-filters replace --example > request.json
 ```

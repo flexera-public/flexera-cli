@@ -46,7 +46,7 @@ func newReportSubscriptionsStatusUpdateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "update",
 		Short:       "Update report subscription status",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations report-subscriptions-status update --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --body @request.json\n  flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli finops-customizations report-subscriptions-status update --org-id ORG_ID --id ID --action ACTION --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema finops-customizations report-subscriptions-status update --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "FinopsCustomizations_Report_Subscriptions_Status_update", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

@@ -31,6 +31,8 @@ flexera-cli iam msp-customer-v2 bulk-delete [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --body @request.json
   flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --customer-ids CUSTOMER_IDS --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema iam msp-customer-v2 bulk-delete --example > request.json
 ```
@@ -39,6 +41,7 @@ Validated illustrative body, when available (review before use):
 
 ```
       --body string                raw JSON body (inline | @file | @-); overrides body field flags
+      --customer-ids int64Slice    customerIds (body); required by API; List of customer IDs to delete; minItems: 1; maxItems: 100; CLI: comma-separated values or repeated flag; illustrative example: [16615217991554857000,6736724084940116000] (default [])
       --dry-run[=true|false]       print the planned operation as JSON and exit without calling the API
   -h, --help[=true|false]          help for bulk-delete
   -i, --interactive[=true|false]   edit inputs in a terminal form, review a plan and approve with typed yes

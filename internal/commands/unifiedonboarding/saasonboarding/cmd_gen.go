@@ -116,7 +116,7 @@ func newSaaSOnboardingCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "SaaS Onboarding: Create",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding saas-onboarding create --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding saas-onboarding create --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding saas-onboarding create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding saas-onboarding create --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding saas-onboarding create --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli unified-onboarding saas-onboarding create --org-id ORG_ID --connector-name CONNECTOR_NAME --provider PROVIDER --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding saas-onboarding create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Uobs_create_saas_onboarding_uobs_v1_orgs_org_id_saas_onboarding_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -234,7 +234,7 @@ func newSaaSOnboardingValidateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "validate",
 		Short:       "SaaS Onboarding: Validate connection",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding saas-onboarding validate --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --body @request.json\n  flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli unified-onboarding saas-onboarding validate --org-id ORG_ID --provider PROVIDER --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding saas-onboarding validate --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Uobs_validate_saas_connection_uobs_v1_orgs_org_id_saas_onboarding_validate_post", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -420,7 +420,7 @@ func newSaaSOnboardingReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "SaaS Onboarding: Update",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding saas-onboarding replace --org-id ORG_ID --connector-id CONNECTOR_ID --body @request.json\n  flexera-cli unified-onboarding saas-onboarding replace --org-id ORG_ID --connector-id CONNECTOR_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding saas-onboarding replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli unified-onboarding saas-onboarding replace --org-id ORG_ID --connector-id CONNECTOR_ID --body @request.json\n  flexera-cli unified-onboarding saas-onboarding replace --org-id ORG_ID --connector-id CONNECTOR_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli unified-onboarding saas-onboarding replace --org-id ORG_ID --connector-id CONNECTOR_ID --provider PROVIDER --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema unified-onboarding saas-onboarding replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Uobs_update_saas_onboarding_uobs_v1_orgs_org_id_saas_onboarding_connector_id_put", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

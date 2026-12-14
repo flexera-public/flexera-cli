@@ -270,16 +270,17 @@ func newMSPCustomerV2BulkCmd() *cobra.Command {
 // newMSPCustomerV2BulkDeleteCmd — POST /msp/v2/orgs/{orgId}/customers/bulk-delete (operationId: Iam_MSP_Customer_V2_BulkDeleteV2)
 func newMSPCustomerV2BulkDeleteCmd() *cobra.Command {
 	var (
-		status      string
-		bodyRaw     string
-		dryRun      bool
-		yes         bool
-		interactive bool
+		status       string
+		bodyRaw      string
+		fCustomerIDs []int64
+		dryRun       bool
+		yes          bool
+		interactive  bool
 	)
 	c := &cobra.Command{
 		Use:         "bulk-delete",
 		Short:       "Bulk delete MSP customers (v2)",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --body @request.json\n  flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam msp-customer-v2 bulk-delete --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --body @request.json\n  flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam msp-customer-v2 bulk-delete --org-id ORG_ID --customer-ids CUSTOMER_IDS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam msp-customer-v2 bulk-delete --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_MSP_Customer_V2_BulkDeleteV2", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -303,6 +304,9 @@ func newMSPCustomerV2BulkDeleteCmd() *cobra.Command {
 				params.Status = &ev
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("customer-ids") {
+				fields["customerIds"] = fCustomerIDs
+			}
 			var typed any
 			if len(fields) > 0 {
 				typed = fields
@@ -375,6 +379,7 @@ func newMSPCustomerV2BulkDeleteCmd() *cobra.Command {
 		},
 	}
 	c.Flags().StringVar(&status, "status", "", "status (query)")
+	c.Flags().Int64SliceVar(&fCustomerIDs, "customer-ids", nil, "customerIds (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
 	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")

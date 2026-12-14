@@ -17,6 +17,8 @@ flexera-cli risk regulatory-compliance failed-asset [flags]
 ```
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli risk regulatory-compliance failed-asset --org-id ORG_ID --body @request.json
+Using body field flags:
+  flexera-cli risk regulatory-compliance failed-asset --org-id ORG_ID --rule-name RULE_NAME
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema risk regulatory-compliance failed-asset --example > request.json
 ```

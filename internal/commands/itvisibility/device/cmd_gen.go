@@ -45,7 +45,7 @@ func newDeviceDeleteSubmitCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "submit",
 		Short:       "Delete device evidence",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli it-visibility device delete submit --org-id ORG_ID --body @request.json\n  flexera-cli it-visibility device delete submit --org-id ORG_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema it-visibility device delete submit --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli it-visibility device delete submit --org-id ORG_ID --body @request.json\n  flexera-cli it-visibility device delete submit --org-id ORG_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli it-visibility device delete submit --org-id ORG_ID --device-ids DEVICE_IDS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema it-visibility device delete submit --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Vis_Device_delete", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -155,7 +155,7 @@ func newDeviceDeleteEstimateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "estimate",
 		Short:       "Estimate device evidence deletion",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli it-visibility device delete estimate --org-id ORG_ID --body @request.json\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema it-visibility device delete estimate --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli it-visibility device delete estimate --org-id ORG_ID --body @request.json\nUsing body field flags:\n  flexera-cli it-visibility device delete estimate --org-id ORG_ID --device-ids DEVICE_IDS\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema it-visibility device delete estimate --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Vis_Device_estimateDelete", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

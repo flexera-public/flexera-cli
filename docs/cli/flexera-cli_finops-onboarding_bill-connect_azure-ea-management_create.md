@@ -18,6 +18,8 @@ flexera-cli finops-onboarding bill-connect azure-ea-management create [flags]
 Illustrative only: replace uppercase tokens; provide your own request.json for body input.
   flexera-cli finops-onboarding bill-connect azure-ea-management create --org-id ORG_ID --body @request.json
   flexera-cli finops-onboarding bill-connect azure-ea-management create --org-id ORG_ID --body @request.json --dry-run
+Using body field flags:
+  flexera-cli finops-onboarding bill-connect azure-ea-management create --org-id ORG_ID --billing-account-id BILLING_ACCOUNT_ID --body-client-id BODY_CLIENT_ID --body-client-secret BODY_CLIENT_SECRET --tenant-id TENANT_ID --dry-run
 Validated illustrative body, when available (review before use):
   flexera-cli cli schema finops-onboarding bill-connect azure-ea-management create --example > request.json
 ```

@@ -40,6 +40,7 @@ func newGroupMembershipCreateCmd() *cobra.Command {
 	var (
 		groupID     int
 		bodyRaw     string
+		fUserIDs    []int64
 		dryRun      bool
 		yes         bool
 		interactive bool
@@ -47,7 +48,7 @@ func newGroupMembershipCreateCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "create",
 		Short:       "Add users to a group",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam group-membership create --org-id ORG_ID --group-id GROUP_ID --body @request.json\n  flexera-cli iam group-membership create --org-id ORG_ID --group-id GROUP_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam group-membership create --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam group-membership create --org-id ORG_ID --group-id GROUP_ID --body @request.json\n  flexera-cli iam group-membership create --org-id ORG_ID --group-id GROUP_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam group-membership create --org-id ORG_ID --group-id GROUP_ID --user-ids USER_IDS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam group-membership create --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_Group_Membership_create", "flexera.output": "structured", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -66,6 +67,9 @@ func newGroupMembershipCreateCmd() *cobra.Command {
 				return err
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("user-ids") {
+				fields["userIds"] = fUserIDs
+			}
 			var typed any
 			if len(fields) > 0 {
 				typed = fields
@@ -138,6 +142,7 @@ func newGroupMembershipCreateCmd() *cobra.Command {
 		},
 	}
 	c.Flags().IntVar(&groupID, "group-id", 0, "groupId (path, required)")
+	c.Flags().Int64SliceVar(&fUserIDs, "user-ids", nil, "userIds (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
 	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
@@ -266,6 +271,7 @@ func newGroupMembershipReplaceCmd() *cobra.Command {
 	var (
 		groupID     int
 		bodyRaw     string
+		fUserIDs    []int64
 		dryRun      bool
 		yes         bool
 		interactive bool
@@ -273,7 +279,7 @@ func newGroupMembershipReplaceCmd() *cobra.Command {
 	c := &cobra.Command{
 		Use:         "replace",
 		Short:       "Replace users in a group",
-		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --body @request.json\n  flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --body @request.json --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam group-membership replace --example > request.json",
+		Example:     "Illustrative only: replace uppercase tokens; provide your own request.json for body input.\n  flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --body @request.json\n  flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --body @request.json --dry-run\nUsing body field flags:\n  flexera-cli iam group-membership replace --org-id ORG_ID --group-id GROUP_ID --user-ids USER_IDS --dry-run\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema iam group-membership replace --example > request.json",
 		Annotations: map[string]string{"flexera.operationId": "Iam_Group_Membership_replace", "flexera.output": "text", "flexera.validation": "body"},
 		Args:        cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -292,6 +298,9 @@ func newGroupMembershipReplaceCmd() *cobra.Command {
 				return err
 			}
 			fields := map[string]any{}
+			if cmd.Flags().Changed("user-ids") {
+				fields["userIds"] = fUserIDs
+			}
 			var typed any
 			if len(fields) > 0 {
 				typed = fields
@@ -355,6 +364,7 @@ func newGroupMembershipReplaceCmd() *cobra.Command {
 		},
 	}
 	c.Flags().IntVar(&groupID, "group-id", 0, "groupId (path, required)")
+	c.Flags().Int64SliceVar(&fUserIDs, "user-ids", nil, "userIds (body)")
 	c.Flags().StringVar(&bodyRaw, "body", "", "raw JSON body (inline | @file | @-); overrides body field flags")
 	c.Flags().BoolVar(&dryRun, "dry-run", false, "print the planned operation as JSON and exit without calling the API")
 	c.Flags().BoolVar(&yes, "yes", false, "confirm the operation (required for destructive ops)")
