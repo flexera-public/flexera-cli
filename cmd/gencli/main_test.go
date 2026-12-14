@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -442,6 +443,45 @@ func TestBodyFlagFallbackAndExamplePrecedence(t *testing.T) {
 	media["example"] = "explicit"
 	if bodyExample(s, media) != "explicit" {
 		t.Fatal("wrong media example precedence")
+	}
+}
+
+func TestBodyFieldReferencesAndPrimitiveArrays(t *testing.T) {
+	s := &spec{}
+	s.Components.Schemas = map[string]json.RawMessage{
+		"Label":    json.RawMessage(`{"type":"string"}`),
+		"Count":    json.RawMessage(`{"type":"integer","format":"int64"}`),
+		"Model":    json.RawMessage(`{"type":"object","properties":{"name":{"type":"string"}}}`),
+		"ReadOnly": json.RawMessage(`{"type":"string","readOnly":true}`),
+	}
+	media := map[string]interface{}{"schema": map[string]interface{}{"type": "object", "properties": map[string]interface{}{
+		"label":    map[string]interface{}{"$ref": "#/components/schemas/Label"},
+		"counts":   map[string]interface{}{"type": "array", "items": map[string]interface{}{"$ref": "#/components/schemas/Count"}},
+		"weights":  map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "number"}},
+		"enabled":  map[string]interface{}{"type": "array", "items": map[string]interface{}{"type": "boolean"}},
+		"models":   map[string]interface{}{"type": "array", "items": map[string]interface{}{"$ref": "#/components/schemas/Model"}},
+		"readonly": map[string]interface{}{"$ref": "#/components/schemas/ReadOnly"},
+	}}}
+	got := map[string]string{}
+	for _, field := range extractBodyFields(s, media) {
+		got[field.JSONKey] = field.GoType
+	}
+	want := map[string]string{"label": "string", "counts": "[]int64", "weights": "[]float64", "enabled": "[]bool"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("fields = %v, want %v", got, want)
+	}
+}
+
+func TestServiceAccountSchemaCorrectionIsScoped(t *testing.T) {
+	s := &spec{}
+	s.Components.Schemas = map[string]json.RawMessage{"Iam_CreateRequestBody8": json.RawMessage(`{"type":"object","properties":{"name":{"type":"string"},"id":{"type":"integer"}},"required":["name","id","createdBy","kind","ref","other"]}`)}
+	ref := map[string]interface{}{"$ref": "#/components/schemas/Iam_CreateRequestBody8"}
+	if correctedRequestSchema(s, "Other", ref)["$ref"] == nil {
+		t.Fatal("changed another operation")
+	}
+	schema := correctedRequestSchema(s, "Iam_Service_Account_Create", ref)
+	if got := schema["required"]; !reflect.DeepEqual(got, []interface{}{"name", "id", "other"}) {
+		t.Fatalf("required = %v", got)
 	}
 }
 

@@ -60,6 +60,7 @@ type operation struct {
 	RawBodyType          string
 	BodyTypeName         string // generated client's "<Method>JSONRequestBody"
 	BodyFields           []bodyField
+	BodyFlagsComplete    bool
 	Paginated            bool
 	Success2xx           string // lowest documented numeric 2xx
 	HasJSONResp          bool
@@ -100,7 +101,7 @@ type bodyField struct {
 	JSONKey  string // spec property name, used as the JSON map key
 	GoVar    string // local Go variable name
 	FlagName string // kebab-case CLI flag
-	GoType   string // string|int|int64|float64|bool|[]string
+	GoType   string
 	Required bool
 	IsFile   bool
 	Schema   map[string]interface{}
@@ -347,6 +348,7 @@ func collectOpsFiltered(s *spec, tag string, filter opFilter) ([]operation, []dr
 			rawBodyType := ""
 			hasUnsupportedBody := false
 			var bodyFields []bodyField
+			var bodyFlagsComplete bool
 			var requestSchema map[string]interface{}
 			var requestExample interface{}
 			requestExampleSource := ""
@@ -354,8 +356,11 @@ func collectOpsFiltered(s *spec, tag string, filter opFilter) ([]operation, []dr
 				if content, ok := rb["content"].(map[string]interface{}); ok {
 					if jc, ok := content["application/json"].(map[string]interface{}); ok {
 						hasBody = true
-						bodyFields = extractBodyFields(s, jc)
 						requestSchema, _ = jc["schema"].(map[string]interface{})
+						requestSchema = correctedRequestSchema(s, opID, requestSchema)
+						media := map[string]interface{}{"schema": requestSchema}
+						bodyFields = extractBodyFields(s, media)
+						bodyFlagsComplete = completeBodyFlags(s, requestSchema, bodyFields)
 						requestExample = bodyExample(s, jc)
 						requestExampleSource = bodyExampleSource(jc)
 					} else if octets, ok := content["application/octet-stream"].(map[string]interface{}); ok {
@@ -414,6 +419,7 @@ func collectOpsFiltered(s *spec, tag string, filter opFilter) ([]operation, []dr
 				RawBodyType:          rawBodyType,
 				BodyTypeName:         methodName(opID) + "JSONRequestBody",
 				BodyFields:           bodyFields,
+				BodyFlagsComplete:    bodyFlagsComplete,
 				Paginated:            pag,
 				Success2xx:           success,
 				HasJSONResp:          hasJSON,
@@ -424,11 +430,64 @@ func collectOpsFiltered(s *spec, tag string, filter opFilter) ([]operation, []dr
 	return ops, drops
 }
 
-// extractBodyFields resolves the JSON request body schema (following a single
-// $ref into components.schemas) and returns typed flags for its scalar /
-// scalar-array top-level properties. It returns nil (typed mode off) when the
-// schema is complex: oneOf/anyOf/allOf, a non-object, or has no scalar
-// top-level properties.
+// correctedRequestSchema fixes a known upstream request schema that mistakenly
+// requires response-only properties absent from its own property definitions.
+func correctedRequestSchema(s *spec, operationID string, schema map[string]interface{}) map[string]interface{} {
+	if operationID != "Iam_Service_Account_Create" || schema["$ref"] != "#/components/schemas/Iam_CreateRequestBody8" {
+		return schema
+	}
+	resolved := resolveSchemaRef(s, schema, 0)
+	if resolved == nil {
+		return schema
+	}
+	copy := make(map[string]interface{}, len(resolved))
+	for key, value := range resolved {
+		copy[key] = value
+	}
+	props, _ := resolved["properties"].(map[string]interface{})
+	required, _ := resolved["required"].([]interface{})
+	filtered := make([]interface{}, 0, len(required))
+	for _, value := range required {
+		name, _ := value.(string)
+		switch name {
+		case "id", "createdBy", "kind", "ref":
+			if _, declared := props[name]; !declared {
+				continue
+			}
+		}
+		filtered = append(filtered, value)
+	}
+	copy["required"] = filtered
+	return copy
+}
+
+func completeBodyFlags(s *spec, schema map[string]interface{}, fields []bodyField) bool {
+	schema = resolveSchemaRef(s, schema, 0)
+	if schema == nil || len(fields) == 0 {
+		return false
+	}
+	for _, key := range []string{"oneOf", "anyOf", "allOf"} {
+		if _, ok := schema[key]; ok {
+			return false
+		}
+	}
+	required, _ := schema["required"].([]interface{})
+	if len(required) == 0 {
+		return false
+	}
+	for _, value := range required {
+		name, _ := value.(string)
+		found := false
+		for _, field := range fields {
+			found = found || field.JSONKey == name
+		}
+		if !found {
+			return false
+		}
+	}
+	return true
+}
+
 // reservedFlag reports whether a flag name is reserved for CLI control
 // (so a body-field flag must not shadow it).
 func reservedFlag(name string) bool {
@@ -483,17 +542,21 @@ func extractBodyFields(s *spec, jsonContent map[string]interface{}) []bodyField 
 		if readOnly, _ := ps["readOnly"].(bool); readOnly {
 			continue
 		}
-		if _, ref := ps["$ref"]; ref {
-			continue // nested object reference — leave to --body
+		resolved := resolveSchemaRef(s, ps, 0)
+		if resolved == nil {
+			continue
 		}
-		t, _ := ps["type"].(string)
-		format, _ := ps["format"].(string)
+		if readOnly, _ := resolved["readOnly"].(bool); readOnly {
+			continue
+		}
+		t, _ := resolved["type"].(string)
+		format, _ := resolved["format"].(string)
 		var goType string
 		switch t {
 		case "string":
 			goType = "string"
 		case "integer":
-			if f, _ := ps["format"].(string); f == "int64" {
+			if format == "int64" {
 				goType = "int64"
 			} else {
 				goType = "int"
@@ -503,12 +566,21 @@ func extractBodyFields(s *spec, jsonContent map[string]interface{}) []bodyField 
 		case "boolean":
 			goType = "bool"
 		case "array":
-			items, _ := ps["items"].(map[string]interface{})
+			items, _ := resolved["items"].(map[string]interface{})
+			items = resolveSchemaRef(s, items, 0)
 			it, _ := items["type"].(string)
-			if it != "string" {
-				continue // array of non-string / objects → --body
+			switch it {
+			case "string":
+				goType = "[]string"
+			case "integer":
+				goType = "[]int64"
+			case "number":
+				goType = "[]float64"
+			case "boolean":
+				goType = "[]bool"
+			default:
+				continue
 			}
-			goType = "[]string"
 		default:
 			continue // object / unknown → --body
 		}
@@ -534,6 +606,9 @@ func extractBodyFields(s *spec, jsonContent map[string]interface{}) []bodyField 
 }
 
 func resolveSchemaRef(s *spec, schema map[string]interface{}, depth int) map[string]interface{} {
+	if schema == nil {
+		return nil
+	}
 	if depth > 5 {
 		return schema
 	}
@@ -1394,6 +1469,23 @@ func helpExample(cmdName string, o operation, r renderOp) string {
 		text += "\n" + line + " --dry-run"
 	}
 	if r.HasBody {
+		if o.BodyFlagsComplete {
+			flagParts := append([]string(nil), parts[:len(parts)-2]...)
+			for _, field := range r.BodyFields {
+				if field.Required {
+					value := strings.ToUpper(strings.ReplaceAll(field.FlagName, "-", "_"))
+					if field.GoType == "bool" {
+						flagParts = append(flagParts, "--"+field.FlagName+"=true")
+					} else {
+						flagParts = append(flagParts, "--"+field.FlagName, value)
+					}
+				}
+			}
+			text += "\nUsing body field flags:\n  " + strings.Join(flagParts, " ")
+			if r.IsWrite {
+				text += " --dry-run"
+			}
+		}
 		text += "\nValidated illustrative body, when available (review before use):\n  flexera-cli cli schema " + command + " --example > request.json"
 	}
 	return text
@@ -1837,6 +1929,12 @@ func {{.Constructor}}() *cobra.Command {
 	c.Flags().BoolVar(&{{.GoVar}}, "{{.FlagName}}", false, "{{.JSONKey}} (body)")
 {{- else if eq .GoType "[]string" }}
 	c.Flags().StringSliceVar(&{{.GoVar}}, "{{.FlagName}}", nil, "{{.JSONKey}} (body)")
+{{- else if eq .GoType "[]int64" }}
+	c.Flags().Int64SliceVar(&{{.GoVar}}, "{{.FlagName}}", nil, "{{.JSONKey}} (body)")
+{{- else if eq .GoType "[]float64" }}
+	c.Flags().Float64SliceVar(&{{.GoVar}}, "{{.FlagName}}", nil, "{{.JSONKey}} (body)")
+{{- else if eq .GoType "[]bool" }}
+	c.Flags().BoolSliceVar(&{{.GoVar}}, "{{.FlagName}}", nil, "{{.JSONKey}} (body)")
 {{- end }}
 {{- end }}
 {{- if not .HasMultipartBody }}
