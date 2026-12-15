@@ -70,3 +70,9 @@ authentication or API calls. Non-interactive requests use typed flags or
 - [Command reference](docs/cli/flexera-cli.md)
 - [Contributing and architecture](CONTRIBUTING.md)
 - [Issues](https://github.com/flexera-public/flexera-cli/issues)
+
+## License
+
+Copyright 2024-2026 Flexera Software LLC.
+
+Licensed under the [Apache License 2.0](LICENSE).
