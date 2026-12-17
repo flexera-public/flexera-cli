@@ -102733,7 +102733,6 @@
         "updatedAt": {
           "description": "Timestamp when this snapshot was generated.",
           "example": "2025-08-16T00:00:00Z",
-          "format": "date-time",
           "type": "string"
         },
         "values": {
